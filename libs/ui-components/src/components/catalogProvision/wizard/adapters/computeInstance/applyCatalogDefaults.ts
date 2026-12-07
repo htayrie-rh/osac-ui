@@ -33,14 +33,13 @@ const storageTierFromCatalogDefault = (value: unknown): ResourceSelectValue | un
     return { id: '', name: value };
   }
   if (typeof value === 'object' && !Array.isArray(value)) {
-    const rec = value as { id?: unknown; name?: unknown; tenant?: unknown };
+    const rec = value as { id?: unknown; name?: unknown };
     const id = typeof rec.id === 'string' ? rec.id : '';
     const name = typeof rec.name === 'string' ? rec.name : '';
     if (!id && !name) {
       return undefined;
     }
-    const tenant = typeof rec.tenant === 'string' ? rec.tenant : undefined;
-    return { id, name, ...(tenant ? { tenant } : {}) };
+    return { id, name };
   }
   return undefined;
 };

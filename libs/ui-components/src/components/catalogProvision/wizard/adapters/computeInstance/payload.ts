@@ -30,7 +30,7 @@ export const createEmptyComputeInstanceValues = (): ComputeInstanceWizardValues 
 
 const tierField = (
   storageTier: ResourceSelectValue,
-): { storageTier?: { id?: string; name?: string; tenant?: string } } => {
+): { storageTier?: { id?: string; name?: string } } => {
   const id = storageTier?.id?.trim() ?? '';
   const name = storageTier?.name?.trim() ?? '';
   if (!id && !name) {
@@ -40,7 +40,6 @@ const tierField = (
     storageTier: {
       ...(id ? { id } : {}),
       ...(name ? { name } : {}),
-      ...(storageTier.tenant ? { tenant: storageTier.tenant } : {}),
     },
   };
 };
