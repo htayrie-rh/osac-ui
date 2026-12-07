@@ -21,9 +21,7 @@ import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { ComputeInstanceTemplateReference } from "./compute_instance_template_type_pb";
 import { file_osac_public_v1_compute_instance_template_type } from "./compute_instance_template_type_pb";
-import type { FieldDefinition } from "./field_definition_type_pb";
-import { file_osac_public_v1_field_definition_type } from "./field_definition_type_pb";
-import type { BoolFieldPolicy, ComputeInstanceDiskListFieldPolicy, ComputeInstanceRunStrategyFieldPolicy, ComputeNetworkAttachmentListFieldPolicy, DiskImageReferenceFieldPolicy, InstanceTypeReferenceFieldPolicy, Int32FieldPolicy, StorageTierReferenceFieldPolicy, StringFieldPolicy, TemplateParameterPolicy } from "./field_policy_type_pb";
+import type { BoolFieldPolicy, ComputeInstanceDiskListFieldPolicy, ComputeInstanceRunStrategyFieldPolicy, ComputeNetworkAttachmentListFieldPolicy, DiskImageReferenceFieldPolicy, FullSecretReferenceFieldPolicy, InstanceTypeReferenceFieldPolicy, Int32FieldPolicy, StorageTierReferenceFieldPolicy, TemplateParameterPolicy, UserDataSourceFieldPolicy } from "./field_policy_type_pb";
 import { file_osac_public_v1_field_policy_type } from "./field_policy_type_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_public_v1_metadata_type } from "./metadata_type_pb";
@@ -33,7 +31,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/public/v1/compute_instance_catalog_item_type.proto.
  */
 export const file_osac_public_v1_compute_instance_catalog_item_type: GenFile = /*@__PURE__*/
-  fileDesc("Cjdvc2FjL3B1YmxpYy92MS9jb21wdXRlX2luc3RhbmNlX2NhdGFsb2dfaXRlbV90eXBlLnByb3RvEg5vc2FjLnB1YmxpYy52MSKkBAoaQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW0SCgoCaWQYASABKAkSKgoIbWV0YWRhdGEYAiABKAsyGC5vc2FjLnB1YmxpYy52MS5NZXRhZGF0YRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRJQCgh0ZW1wbGF0ZRgFIAEoCzIwLm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZVRlbXBsYXRlUmVmZXJlbmNlQgzgQQLgQQW6SAPIAQESEQoJcHVibGlzaGVkGAYgASgIEj4KEWZpZWxkX2RlZmluaXRpb25zGAggAygLMh8ub3NhYy5wdWJsaWMudjEuRmllbGREZWZpbml0aW9uQgIYARJfChN0ZW1wbGF0ZV9wYXJhbWV0ZXJzGAkgAygLMkIub3NhYy5wdWJsaWMudjEuQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW0uVGVtcGxhdGVQYXJhbWV0ZXJzRW50cnkSQAoGZmllbGRzGAogASgLMjAub3NhYy5wdWJsaWMudjEuQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW1GaWVsZHMaYgoXVGVtcGxhdGVQYXJhbWV0ZXJzRW50cnkSCwoDa2V5GAEgASgJEjYKBXZhbHVlGAIgASgLMicub3NhYy5wdWJsaWMudjEuVGVtcGxhdGVQYXJhbWV0ZXJQb2xpY3k6AjgBIp8FCiBDb21wdXRlSW5zdGFuY2VDYXRhbG9nSXRlbUZpZWxkcxJBCgpkaXNrX2ltYWdlGAEgASgLMi0ub3NhYy5wdWJsaWMudjEuRGlza0ltYWdlUmVmZXJlbmNlRmllbGRQb2xpY3kSRwoNaW5zdGFuY2VfdHlwZRgCIAEoCzIwLm9zYWMucHVibGljLnYxLkluc3RhbmNlVHlwZVJlZmVyZW5jZUZpZWxkUG9saWN5EjkKDnNzaF9wdWJsaWNfa2V5GAMgASgLMiEub3NhYy5wdWJsaWMudjEuU3RyaW5nRmllbGRQb2xpY3kSRwoJYm9vdF9kaXNrGAQgASgLMjQub3NhYy5wdWJsaWMudjEuQ29tcHV0ZUluc3RhbmNlQm9vdERpc2tGaWVsZFBvbGljaWVzEksKDHJ1bl9zdHJhdGVneRgFIAEoCzI1Lm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZVJ1blN0cmF0ZWd5RmllbGRQb2xpY3kSNAoJdXNlcl9kYXRhGAYgASgLMiEub3NhYy5wdWJsaWMudjEuU3RyaW5nRmllbGRQb2xpY3kSVAoTbmV0d29ya19hdHRhY2htZW50cxgHIAEoCzI3Lm9zYWMucHVibGljLnYxLkNvbXB1dGVOZXR3b3JrQXR0YWNobWVudExpc3RGaWVsZFBvbGljeRJEChthdXRvX2V4dGVybmFsX2lwX2F0dGFjaG1lbnQYCCABKAsyHy5vc2FjLnB1YmxpYy52MS5Cb29sRmllbGRQb2xpY3kSTAoQYWRkaXRpb25hbF9kaXNrcxgJIAEoCzIyLm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZURpc2tMaXN0RmllbGRQb2xpY3kioQEKJENvbXB1dGVJbnN0YW5jZUJvb3REaXNrRmllbGRQb2xpY2llcxIyCghzaXplX2dpYhgBIAEoCzIgLm9zYWMucHVibGljLnYxLkludDMyRmllbGRQb2xpY3kSRQoMc3RvcmFnZV90aWVyGAIgASgLMi8ub3NhYy5wdWJsaWMudjEuU3RvcmFnZVRpZXJSZWZlcmVuY2VGaWVsZFBvbGljeSJgCiNDb21wdXRlSW5zdGFuY2VDYXRhbG9nSXRlbVJlZmVyZW5jZRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB3Byb2plY3QYAyABKAkSDgoGc2hhcmVkGAQgASgIYgZwcm90bzM", [file_buf_validate_validate, file_google_api_field_behavior, file_osac_public_v1_compute_instance_template_type, file_osac_public_v1_field_definition_type, file_osac_public_v1_field_policy_type, file_osac_public_v1_metadata_type]);
+  fileDesc("Cjdvc2FjL3B1YmxpYy92MS9jb21wdXRlX2luc3RhbmNlX2NhdGFsb2dfaXRlbV90eXBlLnByb3RvEg5vc2FjLnB1YmxpYy52MSKKBAoaQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW0SCgoCaWQYASABKAkSKgoIbWV0YWRhdGEYAiABKAsyGC5vc2FjLnB1YmxpYy52MS5NZXRhZGF0YRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRJPCgh0ZW1wbGF0ZRgFIAEoCzIwLm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZVRlbXBsYXRlUmVmZXJlbmNlQgviQQICBbpIA8gBARIRCglwdWJsaXNoZWQYBiABKAgSXwoTdGVtcGxhdGVfcGFyYW1ldGVycxgJIAMoCzJCLm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZUNhdGFsb2dJdGVtLlRlbXBsYXRlUGFyYW1ldGVyc0VudHJ5EkAKBmZpZWxkcxgKIAEoCzIwLm9zYWMucHVibGljLnYxLkNvbXB1dGVJbnN0YW5jZUNhdGFsb2dJdGVtRmllbGRzGmIKF1RlbXBsYXRlUGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRI2CgV2YWx1ZRgCIAEoCzInLm9zYWMucHVibGljLnYxLlRlbXBsYXRlUGFyYW1ldGVyUG9saWN5OgI4AUoECAcQCEoECAgQCVIGdGVuYW50UhFmaWVsZF9kZWZpbml0aW9ucyLzBQogQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW1GaWVsZHMSQQoKZGlza19pbWFnZRgBIAEoCzItLm9zYWMucHVibGljLnYxLkRpc2tJbWFnZVJlZmVyZW5jZUZpZWxkUG9saWN5EkcKDWluc3RhbmNlX3R5cGUYAiABKAsyMC5vc2FjLnB1YmxpYy52MS5JbnN0YW5jZVR5cGVSZWZlcmVuY2VGaWVsZFBvbGljeRJHCglib290X2Rpc2sYBCABKAsyNC5vc2FjLnB1YmxpYy52MS5Db21wdXRlSW5zdGFuY2VCb290RGlza0ZpZWxkUG9saWNpZXMSSwoMcnVuX3N0cmF0ZWd5GAUgASgLMjUub3NhYy5wdWJsaWMudjEuQ29tcHV0ZUluc3RhbmNlUnVuU3RyYXRlZ3lGaWVsZFBvbGljeRJUChNuZXR3b3JrX2F0dGFjaG1lbnRzGAcgASgLMjcub3NhYy5wdWJsaWMudjEuQ29tcHV0ZU5ldHdvcmtBdHRhY2htZW50TGlzdEZpZWxkUG9saWN5EkQKG2F1dG9fZXh0ZXJuYWxfaXBfYXR0YWNobWVudBgIIAEoCzIfLm9zYWMucHVibGljLnYxLkJvb2xGaWVsZFBvbGljeRJMChBhZGRpdGlvbmFsX2Rpc2tzGAkgASgLMjIub3NhYy5wdWJsaWMudjEuQ29tcHV0ZUluc3RhbmNlRGlza0xpc3RGaWVsZFBvbGljeRI/Cgdzc2hfa2V5GAogASgLMi4ub3NhYy5wdWJsaWMudjEuRnVsbFNlY3JldFJlZmVyZW5jZUZpZWxkUG9saWN5EkMKEHVzZXJfZGF0YV9zb3VyY2UYDCABKAsyKS5vc2FjLnB1YmxpYy52MS5Vc2VyRGF0YVNvdXJjZUZpZWxkUG9saWN5SgQIAxAESgQIBhAHSgQICxAMUg5zc2hfcHVibGljX2tleVIJdXNlcl9kYXRhUhB1c2VyX2RhdGFfc2VjcmV0IqEBCiRDb21wdXRlSW5zdGFuY2VCb290RGlza0ZpZWxkUG9saWNpZXMSMgoIc2l6ZV9naWIYASABKAsyIC5vc2FjLnB1YmxpYy52MS5JbnQzMkZpZWxkUG9saWN5EkUKDHN0b3JhZ2VfdGllchgCIAEoCzIvLm9zYWMucHVibGljLnYxLlN0b3JhZ2VUaWVyUmVmZXJlbmNlRmllbGRQb2xpY3kiYAojQ29tcHV0ZUluc3RhbmNlQ2F0YWxvZ0l0ZW1SZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCWIGcHJvdG8z", [file_buf_validate_validate, file_google_api_field_behavior, file_osac_public_v1_compute_instance_template_type, file_osac_public_v1_field_policy_type, file_osac_public_v1_metadata_type]);
 
 /**
  * A compute instance catalog item defines a curated infrastructure offering that references an underlying compute
@@ -85,15 +83,6 @@ export type ComputeInstanceCatalogItem = Message<"osac.public.v1.ComputeInstance
   published: boolean;
 
   /**
-   * Deprecated: definitions of the fields that users can or cannot set when creating a resource from this catalog item.
-   * Use `fields` and `template_parameters` instead.
-   *
-   * @generated from field: repeated osac.public.v1.FieldDefinition field_definitions = 8 [deprecated = true];
-   * @deprecated
-   */
-  fieldDefinitions: FieldDefinition[];
-
-  /**
    * Policies that govern template parameters during resource creation.
    *
    * @generated from field: map<string, osac.public.v1.TemplateParameterPolicy> template_parameters = 9;
@@ -132,11 +121,6 @@ export type ComputeInstanceCatalogItemFields = Message<"osac.public.v1.ComputeIn
   instanceType?: InstanceTypeReferenceFieldPolicy | undefined;
 
   /**
-   * @generated from field: osac.public.v1.StringFieldPolicy ssh_public_key = 3;
-   */
-  sshPublicKey?: StringFieldPolicy | undefined;
-
-  /**
    * @generated from field: osac.public.v1.ComputeInstanceBootDiskFieldPolicies boot_disk = 4;
    */
   bootDisk?: ComputeInstanceBootDiskFieldPolicies | undefined;
@@ -145,11 +129,6 @@ export type ComputeInstanceCatalogItemFields = Message<"osac.public.v1.ComputeIn
    * @generated from field: osac.public.v1.ComputeInstanceRunStrategyFieldPolicy run_strategy = 5;
    */
   runStrategy?: ComputeInstanceRunStrategyFieldPolicy | undefined;
-
-  /**
-   * @generated from field: osac.public.v1.StringFieldPolicy user_data = 6;
-   */
-  userData?: StringFieldPolicy | undefined;
 
   /**
    * @generated from field: osac.public.v1.ComputeNetworkAttachmentListFieldPolicy network_attachments = 7;
@@ -165,6 +144,20 @@ export type ComputeInstanceCatalogItemFields = Message<"osac.public.v1.ComputeIn
    * @generated from field: osac.public.v1.ComputeInstanceDiskListFieldPolicy additional_disks = 9;
    */
   additionalDisks?: ComputeInstanceDiskListFieldPolicy | undefined;
+
+  /**
+   * Optional tenant-scoped SSH public key Secret reference for VM access.
+   *
+   * @generated from field: osac.public.v1.FullSecretReferenceFieldPolicy ssh_key = 10;
+   */
+  sshKey?: FullSecretReferenceFieldPolicy | undefined;
+
+  /**
+   * Governs the complete user data source, including selection of inline content or a Secret.
+   *
+   * @generated from field: osac.public.v1.UserDataSourceFieldPolicy user_data_source = 12;
+   */
+  userDataSource?: UserDataSourceFieldPolicy | undefined;
 };
 
 /**
@@ -220,9 +213,11 @@ export type ComputeInstanceCatalogItemReference = Message<"osac.public.v1.Comput
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**

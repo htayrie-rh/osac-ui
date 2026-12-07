@@ -26,9 +26,7 @@ import type { ClusterVersionReference } from "./cluster_version_type_pb";
 import { file_osac_private_v1_cluster_version_type } from "./cluster_version_type_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_private_v1_metadata_type } from "./metadata_type_pb";
-import type { HostTypeReference } from "./host_type_type_pb";
-import { file_osac_private_v1_host_type_type } from "./host_type_type_pb";
-import type { SecretLocalReference } from "./secret_type_pb";
+import type { SecretLocalReference, SecretReference } from "./secret_type_pb";
 import { file_osac_private_v1_secret_type } from "./secret_type_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -36,7 +34,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/private/v1/cluster_template_type.proto.
  */
 export const file_osac_private_v1_cluster_template_type: GenFile = /*@__PURE__*/
-  fileDesc("Citvc2FjL3ByaXZhdGUvdjEvY2x1c3Rlcl90ZW1wbGF0ZV90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEimQMKD0NsdXN0ZXJUZW1wbGF0ZRIKCgJpZBgBIAEoCRIrCghtZXRhZGF0YRgCIAEoCzIZLm9zYWMucHJpdmF0ZS52MS5NZXRhZGF0YRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRJHCgpwYXJhbWV0ZXJzGAUgAygLMjMub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJUZW1wbGF0ZVBhcmFtZXRlckRlZmluaXRpb24SQQoJbm9kZV9zZXRzGAYgAygLMi4ub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJUZW1wbGF0ZS5Ob2RlU2V0c0VudHJ5EkMKDXNwZWNfZGVmYXVsdHMYByABKAsyLC5vc2FjLnByaXZhdGUudjEuQ2x1c3RlclRlbXBsYXRlU3BlY0RlZmF1bHRzGlgKDU5vZGVTZXRzRW50cnkSCwoDa2V5GAEgASgJEjYKBXZhbHVlGAIgASgLMicub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJUZW1wbGF0ZU5vZGVTZXQ6AjgBIp0BCiJDbHVzdGVyVGVtcGxhdGVQYXJhbWV0ZXJEZWZpbml0aW9uEgwKBG5hbWUYASABKAkSDQoFdGl0bGUYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSEAoIcmVxdWlyZWQYBCABKAgSDAoEdHlwZRgFIAEoCRIlCgdkZWZhdWx0GAYgASgLMhQuZ29vZ2xlLnByb3RvYnVmLkFueSJdChZDbHVzdGVyVGVtcGxhdGVOb2RlU2V0EjUKCWhvc3RfdHlwZRgBIAEoCzIiLm9zYWMucHJpdmF0ZS52MS5Ib3N0VHlwZVJlZmVyZW5jZRIMCgRzaXplGAIgASgFIqECChtDbHVzdGVyVGVtcGxhdGVTcGVjRGVmYXVsdHMSGwoOc3NoX3B1YmxpY19rZXkYAiABKAlIAIgBARI1CgduZXR3b3JrGAQgASgLMh8ub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJOZXR3b3JrSAGIAQESOQoHdmVyc2lvbhgFIAEoCzIoLm9zYWMucHJpdmF0ZS52MS5DbHVzdGVyVmVyc2lvblJlZmVyZW5jZRJBChJwdWxsX3NlY3JldF9zZWNyZXQYBiABKAsyJS5vc2FjLnByaXZhdGUudjEuU2VjcmV0TG9jYWxSZWZlcmVuY2VCEQoPX3NzaF9wdWJsaWNfa2V5QgoKCF9uZXR3b3JrSgQIARACUgtwdWxsX3NlY3JldCJVChhDbHVzdGVyVGVtcGxhdGVSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnNoYXJlZBgEIAEoCEIUirUYEBIOb3NhYy5wdWJsaWMudjFiBnByb3RvMw", [file_cleanapi_cleanapi, file_google_protobuf_any, file_osac_private_v1_cluster_common_type, file_osac_private_v1_cluster_version_type, file_osac_private_v1_metadata_type, file_osac_private_v1_host_type_type, file_osac_private_v1_secret_type]);
+  fileDesc("Citvc2FjL3ByaXZhdGUvdjEvY2x1c3Rlcl90ZW1wbGF0ZV90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEijAMKD0NsdXN0ZXJUZW1wbGF0ZRIKCgJpZBgBIAEoCRIrCghtZXRhZGF0YRgCIAEoCzIZLm9zYWMucHJpdmF0ZS52MS5NZXRhZGF0YRINCgV0aXRsZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRJHCgpwYXJhbWV0ZXJzGAUgAygLMjMub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJUZW1wbGF0ZVBhcmFtZXRlckRlZmluaXRpb24SQwoNc3BlY19kZWZhdWx0cxgHIAEoCzIsLm9zYWMucHJpdmF0ZS52MS5DbHVzdGVyVGVtcGxhdGVTcGVjRGVmYXVsdHMSSAoMY2FwYWJpbGl0aWVzGAggAygLMjIub3NhYy5wcml2YXRlLnYxLkNsdXN0ZXJUZW1wbGF0ZS5DYXBhYmlsaXRpZXNFbnRyeRozChFDYXBhYmlsaXRpZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAg6AjgBSgQIBhAHUglub2RlX3NldHMinQEKIkNsdXN0ZXJUZW1wbGF0ZVBhcmFtZXRlckRlZmluaXRpb24SDAoEbmFtZRgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIQCghyZXF1aXJlZBgEIAEoCBIMCgR0eXBlGAUgASgJEiUKB2RlZmF1bHQYBiABKAsyFC5nb29nbGUucHJvdG9idWYuQW55IroCChtDbHVzdGVyVGVtcGxhdGVTcGVjRGVmYXVsdHMSMQoHc3NoX2tleRgHIAEoCzIgLm9zYWMucHJpdmF0ZS52MS5TZWNyZXRSZWZlcmVuY2USNQoHbmV0d29yaxgEIAEoCzIfLm9zYWMucHJpdmF0ZS52MS5DbHVzdGVyTmV0d29ya0gAiAEBEjkKB3ZlcnNpb24YBSABKAsyKC5vc2FjLnByaXZhdGUudjEuQ2x1c3RlclZlcnNpb25SZWZlcmVuY2USQQoScHVsbF9zZWNyZXRfc2VjcmV0GAYgASgLMiUub3NhYy5wcml2YXRlLnYxLlNlY3JldExvY2FsUmVmZXJlbmNlQgoKCF9uZXR3b3JrSgQIARACSgQIAhADUgtwdWxsX3NlY3JldFIOc3NoX3B1YmxpY19rZXkiVQoYQ2x1c3RlclRlbXBsYXRlUmVmZXJlbmNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIOCgZ0ZW5hbnQYBCABKAlCFIq1GBASDm9zYWMucHVibGljLnYxYgZwcm90bzM", [file_cleanapi_cleanapi, file_google_protobuf_any, file_osac_private_v1_cluster_common_type, file_osac_private_v1_cluster_version_type, file_osac_private_v1_metadata_type, file_osac_private_v1_secret_type]);
 
 /**
  * A cluster template defines a type of cluster that can be created by the user. Note that the user doesn't create these
@@ -85,13 +83,6 @@ export type ClusterTemplate = Message<"osac.private.v1.ClusterTemplate"> & {
   parameters: ClusterTemplateParameterDefinition[];
 
   /**
-   * Initial node sets of the cluster.
-   *
-   * @generated from field: map<string, osac.private.v1.ClusterTemplateNodeSet> node_sets = 6;
-   */
-  nodeSets: { [key: string]: ClusterTemplateNodeSet };
-
-  /**
    * Default values for cluster spec fields. When a user creates a cluster
    * without setting these fields, these values are applied.
    *
@@ -100,6 +91,18 @@ export type ClusterTemplate = Message<"osac.private.v1.ClusterTemplate"> & {
    * @generated from field: osac.private.v1.ClusterTemplateSpecDefaults spec_defaults = 7;
    */
   specDefaults?: ClusterTemplateSpecDefaults | undefined;
+
+  /**
+   * Capabilities supported by this template, keyed by their stable capability
+   * name. Consumers can use these declarations to discover supported behavior
+   * without depending on template IDs. A missing or false capability is not
+   * supported.
+   * `supports_automatic_caas_endpoints` indicates that clusters created from
+   * this template use the automatic API and ingress ExternalIP lifecycle.
+   *
+   * @generated from field: map<string, bool> capabilities = 8;
+   */
+  capabilities: { [key: string]: boolean };
 };
 
 /**
@@ -194,34 +197,6 @@ export const ClusterTemplateParameterDefinitionSchema: GenMessage<ClusterTemplat
   messageDesc(file_osac_private_v1_cluster_template_type, 1);
 
 /**
- * Defines a set of nodes that will be part of cluster, all of them of the same type of host.
- *
- * @generated from message osac.private.v1.ClusterTemplateNodeSet
- */
-export type ClusterTemplateNodeSet = Message<"osac.private.v1.ClusterTemplateNodeSet"> & {
-  /**
-   * Reference to the type of hosts that are part of the set.
-   *
-   * @generated from field: osac.private.v1.HostTypeReference host_type = 1;
-   */
-  hostType?: HostTypeReference | undefined;
-
-  /**
-   * Number of nodes of the set.
-   *
-   * @generated from field: int32 size = 2;
-   */
-  size: number;
-};
-
-/**
- * Describes the message osac.private.v1.ClusterTemplateNodeSet.
- * Use `create(ClusterTemplateNodeSetSchema)` to create a new message.
- */
-export const ClusterTemplateNodeSetSchema: GenMessage<ClusterTemplateNodeSet> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_cluster_template_type, 2);
-
-/**
  * Default values for cluster spec fields. These are applied when a user creates a cluster without
  * providing explicit values. User-provided values always override these defaults.
  *
@@ -229,11 +204,14 @@ export const ClusterTemplateNodeSetSchema: GenMessage<ClusterTemplateNodeSet> = 
  */
 export type ClusterTemplateSpecDefaults = Message<"osac.private.v1.ClusterTemplateSpecDefaults"> & {
   /**
-   * Default SSH public key installed on cluster worker nodes.
+   * Default Secret reference for the cluster's registered SSH public key.
    *
-   * @generated from field: optional string ssh_public_key = 2;
+   * When set, clusters created from this template will use this key unless the
+   * user provides an explicit `ssh_key` reference.
+   *
+   * @generated from field: osac.private.v1.SecretReference ssh_key = 7;
    */
-  sshPublicKey?: string | undefined;
+  sshKey?: SecretReference | undefined;
 
   /**
    * Default cluster networking configuration.
@@ -268,7 +246,7 @@ export type ClusterTemplateSpecDefaults = Message<"osac.private.v1.ClusterTempla
  * Use `create(ClusterTemplateSpecDefaultsSchema)` to create a new message.
  */
 export const ClusterTemplateSpecDefaultsSchema: GenMessage<ClusterTemplateSpecDefaults> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_cluster_template_type, 3);
+  messageDesc(file_osac_private_v1_cluster_template_type, 2);
 
 /**
  * Reference to a ClusterTemplate resource.
@@ -292,9 +270,11 @@ export type ClusterTemplateReference = Message<"osac.private.v1.ClusterTemplateR
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**
@@ -302,5 +282,5 @@ export type ClusterTemplateReference = Message<"osac.private.v1.ClusterTemplateR
  * Use `create(ClusterTemplateReferenceSchema)` to create a new message.
  */
 export const ClusterTemplateReferenceSchema: GenMessage<ClusterTemplateReference> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_cluster_template_type, 4);
+  messageDesc(file_osac_private_v1_cluster_template_type, 3);
 

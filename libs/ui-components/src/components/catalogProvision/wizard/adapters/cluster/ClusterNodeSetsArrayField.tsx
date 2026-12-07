@@ -95,6 +95,13 @@ const ClusterNodeSetsArrayField = () => {
               isRequired
               isLoading={hostTypesLoading}
               placeholder={t('Select host type')}
+              onSelect={(id) => {
+                const selected = hostTypes.find((hostType) => hostType.id === id);
+                void setFieldValue(
+                  `spec.nodeSetRows.${rowIndex}.hostTypeTenant`,
+                  selected?.metadata?.tenant ?? '',
+                );
+              }}
             />
             <ClusterPoolSizeField rowIndex={rowIndex} isRequired />
           </FormFieldGroup>

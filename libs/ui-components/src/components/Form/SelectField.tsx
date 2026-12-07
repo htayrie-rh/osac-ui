@@ -70,7 +70,8 @@ export const SelectField = ({
       return;
     }
     void helpers.setValue(options[0].value, false);
-  }, [autoSelectSingleOption, field.value, helpers, isDisabled, isLoading, options]);
+    onSelectProp?.(options[0].value);
+  }, [autoSelectSingleOption, field.value, helpers, isDisabled, isLoading, onSelectProp, options]);
 
   const toggleLabel = useMemo(() => {
     return options.find(({ value }) => value === field.value)?.label ?? effectivePlaceholder;

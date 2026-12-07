@@ -2,6 +2,7 @@ export interface ClusterNodeSetRow {
   rowId: string;
   name: string;
   hostType: string;
+  hostTypeTenant?: string;
   size: string;
 }
 
@@ -18,6 +19,7 @@ export interface ClusterWizardValues {
     };
     /** Selected ClusterVersion metadata.name (e.g. "4-17-0"); wrapped into spec.version at payload build. */
     versionName: string;
+    versionTenant?: string;
     nodeSetRows: ClusterNodeSetRow[];
     network: {
       podCidr: string;
@@ -54,5 +56,6 @@ export const createEmptyNodeSetRow = (): ClusterNodeSetRow => ({
   rowId: createNodeSetRowId(),
   name: '',
   hostType: '',
+  hostTypeTenant: '',
   size: '',
 });

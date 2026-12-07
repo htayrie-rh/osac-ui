@@ -18,6 +18,7 @@
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
+import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_public_v1_metadata_type } from "./metadata_type_pb";
 import type { Message } from "@bufbuild/protobuf";
@@ -26,7 +27,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/public/v1/baremetal_instance_type_type.proto.
  */
 export const file_osac_public_v1_baremetal_instance_type_type: GenFile = /*@__PURE__*/
-  fileDesc("CjFvc2FjL3B1YmxpYy92MS9iYXJlbWV0YWxfaW5zdGFuY2VfdHlwZV90eXBlLnByb3RvEg5vc2FjLnB1YmxpYy52MSLNAQoVQmFyZU1ldGFsSW5zdGFuY2VUeXBlEgoKAmlkGAEgASgJEioKCG1ldGFkYXRhGAIgASgLMhgub3NhYy5wdWJsaWMudjEuTWV0YWRhdGESPwoEc3BlYxgDIAEoCzIpLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbEluc3RhbmNlVHlwZVNwZWNCBrpIA8gBARI7CgZzdGF0dXMYBCABKAsyKy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxJbnN0YW5jZVR5cGVTdGF0dXMicQoZQmFyZU1ldGFsSW5zdGFuY2VUeXBlU3BlYxI/CghoYXJkd2FyZRgBIAEoCzIlLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbEhhcmR3YXJlU3BlY0IGukgDyAEBEhMKC2Rlc2NyaXB0aW9uGAIgASgJIh0KG0JhcmVNZXRhbEluc3RhbmNlVHlwZVN0YXR1cyLCBAoVQmFyZU1ldGFsSGFyZHdhcmVTcGVjEjUKA2NwdRgBIAEoCzIgLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbENQVVNwZWNCBrpIA8gBARI7CgZtZW1vcnkYAiABKAsyIy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxNZW1vcnlTcGVjQga6SAPIAQESMAoFZGlza3MYAyADKAsyIS5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxEaXNrU3BlYxI+CgxhY2NlbGVyYXRvcnMYBCADKAsyKC5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxBY2NlbGVyYXRvclNwZWMSPwoNbmV0d29ya19wb3J0cxgFIAMoCzIoLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbE5ldHdvcmtQb3J0U3BlYxJNCgxjYXBhYmlsaXRpZXMYBiADKAsyNy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxIYXJkd2FyZVNwZWMuQ2FwYWJpbGl0aWVzRW50cnkaMwoRQ2FwYWJpbGl0aWVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ATp+ukh7GnkKKGhhcmR3YXJlX3NwZWMubmV0d29ya19wb3J0c191bmlxdWVfbmFtZXMSIW5ldHdvcmsgcG9ydCBuYW1lcyBtdXN0IGJlIHVuaXF1ZRoqdGhpcy5uZXR3b3JrX3BvcnRzLm1hcChwLCBwLm5hbWUpLnVuaXF1ZSgpInsKEEJhcmVNZXRhbENQVVNwZWMSFgoFY29yZXMYASABKAVCB7pIBBoCIAASHQoMYXJjaGl0ZWN0dXJlGAIgASgJQge6SARyAhABEg0KBW1vZGVsGAMgASgJEiEKEHRocmVhZHNfcGVyX2NvcmUYBCABKAVCB7pIBBoCIAAiPgoTQmFyZU1ldGFsTWVtb3J5U3BlYxIZCgh0b3RhbF9nYhgBIAEoA0IHukgEIgIgABIMCgR0eXBlGAIgASgJImQKEUJhcmVNZXRhbERpc2tTcGVjEhUKBHR5cGUYASABKAlCB7pIBHICEAESHAoLY2FwYWNpdHlfZ2IYAiABKANCB7pIBCICIAASGgoJaW50ZXJmYWNlGAMgASgJQge6SARyAhABIpgBChhCYXJlTWV0YWxBY2NlbGVyYXRvclNwZWMSFQoEdHlwZRgBIAEoCUIHukgEcgIQARIWCgVtb2RlbBgCIAEoCUIHukgEcgIQARITCgZ2ZW5kb3IYAyABKAlIAIgBARIfCgltZW1vcnlfZ2IYBCABKAVCB7pIBBoCIABIAYgBAUIJCgdfdmVuZG9yQgwKCl9tZW1vcnlfZ2IiPwojQmFyZU1ldGFsSW5zdGFuY2VUeXBlTG9jYWxSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCSJ3ChhCYXJlTWV0YWxOZXR3b3JrUG9ydFNwZWMSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIVCgRyb2xlGAIgASgJQge6SARyAhABEhUKBHR5cGUYAyABKAlCB7pIBHICEAESFgoFc3BlZWQYBCABKAlCB7pIBHICEAFiBnByb3RvMw", [file_buf_validate_validate, file_osac_public_v1_metadata_type]);
+  fileDesc("CjFvc2FjL3B1YmxpYy92MS9iYXJlbWV0YWxfaW5zdGFuY2VfdHlwZV90eXBlLnByb3RvEg5vc2FjLnB1YmxpYy52MSLTAQoVQmFyZU1ldGFsSW5zdGFuY2VUeXBlEgoKAmlkGAEgASgJEioKCG1ldGFkYXRhGAIgASgLMhgub3NhYy5wdWJsaWMudjEuTWV0YWRhdGESPwoEc3BlYxgDIAEoCzIpLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbEluc3RhbmNlVHlwZVNwZWNCBrpIA8gBARJBCgZzdGF0dXMYBCABKAsyKy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxJbnN0YW5jZVR5cGVTdGF0dXNCBOJBAQMicQoZQmFyZU1ldGFsSW5zdGFuY2VUeXBlU3BlYxI/CghoYXJkd2FyZRgBIAEoCzIlLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbEhhcmR3YXJlU3BlY0IGukgDyAEBEhMKC2Rlc2NyaXB0aW9uGAIgASgJIh0KG0JhcmVNZXRhbEluc3RhbmNlVHlwZVN0YXR1cyKjBgoVQmFyZU1ldGFsSGFyZHdhcmVTcGVjEjUKA2NwdRgBIAEoCzIgLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbENQVVNwZWNCBrpIA8gBARI7CgZtZW1vcnkYAiABKAsyIy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxNZW1vcnlTcGVjQga6SAPIAQESMAoFZGlza3MYAyADKAsyIS5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxEaXNrU3BlYxI+CgxhY2NlbGVyYXRvcnMYBCADKAsyKC5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxBY2NlbGVyYXRvclNwZWMSPwoNbmV0d29ya19wb3J0cxgFIAMoCzIoLm9zYWMucHVibGljLnYxLkJhcmVNZXRhbE5ldHdvcmtQb3J0U3BlYxJNCgxjYXBhYmlsaXRpZXMYBiADKAsyNy5vc2FjLnB1YmxpYy52MS5CYXJlTWV0YWxIYXJkd2FyZVNwZWMuQ2FwYWJpbGl0aWVzRW50cnkSJwoadWVmaV9zZWN1cmVfYm9vdF9zdXBwb3J0ZWQYByABKAhIAIgBARozChFDYXBhYmlsaXRpZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBOpYCukiSAhp5CihoYXJkd2FyZV9zcGVjLm5ldHdvcmtfcG9ydHNfdW5pcXVlX25hbWVzEiFuZXR3b3JrIHBvcnQgbmFtZXMgbXVzdCBiZSB1bmlxdWUaKnRoaXMubmV0d29ya19wb3J0cy5tYXAocCwgcC5uYW1lKS51bmlxdWUoKRqUAQomaGFyZHdhcmVfc3BlYy5hdF9sZWFzdF9vbmVfZmFicmljX3BvcnQSOGF0IGxlYXN0IG9uZSBuZXR3b3JrIHBvcnQgd2l0aCByb2xlICdmYWJyaWMnIGlzIHJlcXVpcmVkGjB0aGlzLm5ldHdvcmtfcG9ydHMuZXhpc3RzKHAsIHAucm9sZSA9PSAnZmFicmljJylCHQobX3VlZmlfc2VjdXJlX2Jvb3Rfc3VwcG9ydGVkIo4BChBCYXJlTWV0YWxDUFVTcGVjEhYKBWNvcmVzGAEgASgFQge6SAQaAiAAEjAKDGFyY2hpdGVjdHVyZRgCIAEoCUIaukgXchVSBWFtZDY0UgVhcm02NFIFczM5MHgSDQoFbW9kZWwYAyABKAkSIQoQdGhyZWFkc19wZXJfY29yZRgEIAEoBUIHukgEGgIgACI+ChNCYXJlTWV0YWxNZW1vcnlTcGVjEhkKCHRvdGFsX2diGAEgASgDQge6SAQiAiAAEgwKBHR5cGUYAiABKAkiZAoRQmFyZU1ldGFsRGlza1NwZWMSFQoEdHlwZRgBIAEoCUIHukgEcgIQARIcCgtjYXBhY2l0eV9nYhgCIAEoA0IHukgEIgIgABIaCglpbnRlcmZhY2UYAyABKAlCB7pIBHICEAEimAEKGEJhcmVNZXRhbEFjY2VsZXJhdG9yU3BlYxIVCgR0eXBlGAEgASgJQge6SARyAhABEhYKBW1vZGVsGAIgASgJQge6SARyAhABEhMKBnZlbmRvchgDIAEoCUgAiAEBEh8KCW1lbW9yeV9nYhgEIAEoBUIHukgEGgIgAEgBiAEBQgkKB192ZW5kb3JCDAoKX21lbW9yeV9nYiJbCh5CYXJlTWV0YWxJbnN0YW5jZVR5cGVSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCSJ3ChhCYXJlTWV0YWxOZXR3b3JrUG9ydFNwZWMSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIVCgRyb2xlGAIgASgJQge6SARyAhABEhUKBHR5cGUYAyABKAlCB7pIBHICEAESFgoFc3BlZWQYBCABKAlCB7pIBHICEAFiBnByb3RvMw", [file_buf_validate_validate, file_google_api_field_behavior, file_osac_public_v1_metadata_type]);
 
 /**
  * Describes a pre-configured bare metal hardware type that can be referenced by name when provisioning
@@ -73,7 +74,7 @@ export const BareMetalInstanceTypeSchema: GenMessage<BareMetalInstanceType> = /*
   messageDesc(file_osac_public_v1_baremetal_instance_type_type, 0);
 
 /**
- * Defines the hardware specifications for a BareMetalInstanceType.
+ * Defines the hardware specifications and description for a BareMetalInstanceType.
  *
  * @generated from message osac.public.v1.BareMetalInstanceTypeSpec
  */
@@ -162,6 +163,13 @@ export type BareMetalHardwareSpec = Message<"osac.public.v1.BareMetalHardwareSpe
    * @generated from field: map<string, string> capabilities = 6;
    */
   capabilities: { [key: string]: string };
+
+  /**
+   * UEFI Secure Boot support declaration. Absence means unsupported.
+   *
+   * @generated from field: optional bool uefi_secure_boot_supported = 7;
+   */
+  uefiSecureBootSupported?: boolean | undefined;
 };
 
 /**
@@ -185,7 +193,7 @@ export type BareMetalCPUSpec = Message<"osac.public.v1.BareMetalCPUSpec"> & {
   cores: number;
 
   /**
-   * CPU architecture (e.g. x86_64, aarch64).
+   * CPU architecture. Accepted values are exactly amd64, arm64, and s390x.
    *
    * @generated from field: string architecture = 2;
    */
@@ -319,11 +327,14 @@ export const BareMetalAcceleratorSpecSchema: GenMessage<BareMetalAcceleratorSpec
   messageDesc(file_osac_public_v1_baremetal_instance_type_type, 7);
 
 /**
- * Local reference to a BareMetalInstanceType resource.
+ * Reference to a BareMetalInstanceType resource.
  *
- * @generated from message osac.public.v1.BareMetalInstanceTypeLocalReference
+ * BareMetalInstanceType is platform-scoped and always lives in the shared tenant, so callers
+ * must select the shared tenant and must not set project; the server rejects any other combination.
+ *
+ * @generated from message osac.public.v1.BareMetalInstanceTypeReference
  */
-export type BareMetalInstanceTypeLocalReference = Message<"osac.public.v1.BareMetalInstanceTypeLocalReference"> & {
+export type BareMetalInstanceTypeReference = Message<"osac.public.v1.BareMetalInstanceTypeReference"> & {
   /**
    * @generated from field: string id = 1;
    */
@@ -333,13 +344,25 @@ export type BareMetalInstanceTypeLocalReference = Message<"osac.public.v1.BareMe
    * @generated from field: string name = 2;
    */
   name: string;
+
+  /**
+   * @generated from field: string project = 3;
+   */
+  project: string;
+
+  /**
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
+   */
+  tenant: string;
 };
 
 /**
- * Describes the message osac.public.v1.BareMetalInstanceTypeLocalReference.
- * Use `create(BareMetalInstanceTypeLocalReferenceSchema)` to create a new message.
+ * Describes the message osac.public.v1.BareMetalInstanceTypeReference.
+ * Use `create(BareMetalInstanceTypeReferenceSchema)` to create a new message.
  */
-export const BareMetalInstanceTypeLocalReferenceSchema: GenMessage<BareMetalInstanceTypeLocalReference> = /*@__PURE__*/
+export const BareMetalInstanceTypeReferenceSchema: GenMessage<BareMetalInstanceTypeReference> = /*@__PURE__*/
   messageDesc(file_osac_public_v1_baremetal_instance_type_type, 8);
 
 /**

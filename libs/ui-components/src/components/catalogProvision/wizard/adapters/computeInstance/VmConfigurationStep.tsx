@@ -1,8 +1,11 @@
 import { useMemo } from 'react';
 import { Alert, Button, Stack, StackItem } from '@patternfly/react-core';
+import { useFormikContext } from 'formik';
 
 import { type ComputeInstanceCatalogItem } from '@osac/types';
 import { formatInstanceTypeOptionLabel } from '@osac/ui-components/components/vm/utils';
+
+import type { ComputeInstanceWizardValues } from './fields';
 
 import {
   INSTANCE_TYPE_ACTIVE_LIST_FILTER,
@@ -19,6 +22,7 @@ interface Props {
 
 export const VmConfigurationStep = ({ catalogItem }: Props) => {
   const { t } = useTranslation();
+  const { setFieldValue } = useFormikContext<ComputeInstanceWizardValues>();
 
   const {
     data: instanceTypes = [],
@@ -65,6 +69,10 @@ export const VmConfigurationStep = ({ catalogItem }: Props) => {
             isLoading={instanceTypesLoading}
             placeholder={t('catalogProvision.vm.placeholders.selectInstanceType')}
             options={instanceTypeOptions}
+            onSelect={(id) => {
+              const selected = instanceTypes.find((instanceType) => instanceType.id === id);
+              void setFieldValue('spec.instanceTypeTenant', selected?.metadata?.tenant ?? '');
+            }}
           />
           <UserDataField catalogItem={catalogItem} name="spec.userData" wirePath="spec.user_data" />
         </OsacForm>

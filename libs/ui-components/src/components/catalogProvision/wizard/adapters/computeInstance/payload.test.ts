@@ -27,7 +27,7 @@ const vmCatalogItem: ComputeInstanceCatalogItem = {
     id: 'tpl-rhel-9',
     name: 'tpl-rhel-9',
     project: '',
-    shared: false,
+    tenant: 'foo',
   },
   published: true,
   fieldDefinitions: [],
@@ -82,7 +82,7 @@ describe('buildComputeInstanceCreatePayload', () => {
     expect(buildComputeInstanceCreatePayload(buildValues(''), vmCatalogItem)).toEqual({
       metadata: { name: 'my-vm', project: '' },
       spec: {
-        catalogItem: { id: vmCatalogItem.id },
+        catalogItem: { id: vmCatalogItem.id, tenant: 'foo' },
         instanceType: { id: 'standard-4-8' },
         runStrategy: ComputeInstanceRunStrategy.COMPUTE_INSTANCE_RUN_STRATEGY_ALWAYS,
         networkAttachments: [

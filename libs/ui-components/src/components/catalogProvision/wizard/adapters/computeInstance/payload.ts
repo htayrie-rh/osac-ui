@@ -16,6 +16,7 @@ export const createEmptyComputeInstanceValues = (): ComputeInstanceWizardValues 
   spec: {
     sshPublicKey: '',
     instanceType: '',
+    instanceTypeTenant: '',
     userData: '',
     bootDisk: { sizeGib: '', storageTier: emptyResourceSelectValue() },
     additionalDisks: [],
@@ -29,7 +30,7 @@ export const createEmptyComputeInstanceValues = (): ComputeInstanceWizardValues 
 
 const tierField = (
   storageTier: ResourceSelectValue,
-): { storageTier?: { id?: string; name?: string } } => {
+): { storageTier?: { id?: string; name?: string; tenant?: string } } => {
   const id = storageTier?.id?.trim() ?? '';
   const name = storageTier?.name?.trim() ?? '';
   if (!id && !name) {
@@ -39,6 +40,7 @@ const tierField = (
     storageTier: {
       ...(id ? { id } : {}),
       ...(name ? { name } : {}),
+      ...(storageTier.tenant ? { tenant: storageTier.tenant } : {}),
     },
   };
 };
@@ -50,9 +52,11 @@ export const buildComputeInstanceCreatePayload = (
   const spec: MessageInitShape<typeof ComputeInstanceSchema>['spec'] = {
     catalogItem: {
       id: catalogItem.id,
+      ...(catalogItem.metadata?.tenant ? { tenant: catalogItem.metadata.tenant } : {}),
     },
     instanceType: {
       id: values.spec.instanceType,
+      ...(values.spec.instanceTypeTenant ? { tenant: values.spec.instanceTypeTenant } : {}),
     },
     runStrategy: ComputeInstanceRunStrategy.COMPUTE_INSTANCE_RUN_STRATEGY_ALWAYS,
     networkAttachments: [

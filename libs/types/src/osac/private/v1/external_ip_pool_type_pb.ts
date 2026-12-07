@@ -18,6 +18,7 @@
 import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_cleanapi_cleanapi } from "../../../cleanapi/cleanapi_pb";
+import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { IPFamily } from "./ip_family_type_pb";
 import { file_osac_private_v1_ip_family_type } from "./ip_family_type_pb";
@@ -29,20 +30,17 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/private/v1/external_ip_pool_type.proto.
  */
 export const file_osac_private_v1_external_ip_pool_type: GenFile = /*@__PURE__*/
-  fileDesc("Citvc2FjL3ByaXZhdGUvdjEvZXh0ZXJuYWxfaXBfcG9vbF90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEiswEKDkV4dGVybmFsSVBQb29sEgoKAmlkGAEgASgJEisKCG1ldGFkYXRhGAIgASgLMhkub3NhYy5wcml2YXRlLnYxLk1ldGFkYXRhEjEKBHNwZWMYAyABKAsyIy5vc2FjLnByaXZhdGUudjEuRXh0ZXJuYWxJUFBvb2xTcGVjEjUKBnN0YXR1cxgEIAEoCzIlLm9zYWMucHJpdmF0ZS52MS5FeHRlcm5hbElQUG9vbFN0YXR1cyKWAQoSRXh0ZXJuYWxJUFBvb2xTcGVjEhsKBWNpZHJzGAIgAygJQgzgQQLgQQWKtRgCCAESNAoJaXBfZmFtaWx5GAMgASgOMhkub3NhYy5wcml2YXRlLnYxLklQRmFtaWx5QgbgQQLgQQUSLQoXaW1wbGVtZW50YXRpb25fc3RyYXRlZ3kYBCABKAlCDOBBA+BBBYq1GAIIASLrAQoURXh0ZXJuYWxJUFBvb2xTdGF0dXMSPgoFc3RhdGUYASABKA4yJC5vc2FjLnByaXZhdGUudjEuRXh0ZXJuYWxJUFBvb2xTdGF0ZUIJ4EEDirUYAggBEh8KB21lc3NhZ2UYAiABKAlCCeBBA4q1GAIIAUgAiAEBEhYKA2h1YhgDIAEoCUIJ4EEDirUYAggBEhgKBXRvdGFsGAQgASgDQgngQQOKtRgCCAESHAoJYWxsb2NhdGVkGAUgASgDQgngQQOKtRgCCAESFgoJYXZhaWxhYmxlGAYgASgDQgPgQQNCCgoIX21lc3NhZ2UiVAoXRXh0ZXJuYWxJUFBvb2xSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnNoYXJlZBgEIAEoCCr9AQoTRXh0ZXJuYWxJUFBvb2xTdGF0ZRImCiJFWFRFUk5BTF9JUF9QT09MX1NUQVRFX1VOU1BFQ0lGSUVEEAASIgoeRVhURVJOQUxfSVBfUE9PTF9TVEFURV9QRU5ESU5HEAESIAocRVhURVJOQUxfSVBfUE9PTF9TVEFURV9SRUFEWRACEiEKHUVYVEVSTkFMX0lQX1BPT0xfU1RBVEVfRkFJTEVEEAMSIwofRVhURVJOQUxfSVBfUE9PTF9TVEFURV9ERUxFVElORxAEEigKJEVYVEVSTkFMX0lQX1BPT0xfU1RBVEVfREVMRVRFX0ZBSUxFRBAFGgaKtRgCCAFCFIq1GBASDm9zYWMucHVibGljLnYxYgZwcm90bzM", [file_cleanapi_cleanapi, file_google_api_field_behavior, file_osac_private_v1_ip_family_type, file_osac_private_v1_metadata_type]);
+  fileDesc("Citvc2FjL3ByaXZhdGUvdjEvZXh0ZXJuYWxfaXBfcG9vbF90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEiuQEKDkV4dGVybmFsSVBQb29sEgoKAmlkGAEgASgJEisKCG1ldGFkYXRhGAIgASgLMhkub3NhYy5wcml2YXRlLnYxLk1ldGFkYXRhEjEKBHNwZWMYAyABKAsyIy5vc2FjLnByaXZhdGUudjEuRXh0ZXJuYWxJUFBvb2xTcGVjEjsKBnN0YXR1cxgEIAEoCzIlLm9zYWMucHJpdmF0ZS52MS5FeHRlcm5hbElQUG9vbFN0YXR1c0IE4kEBAyLxAQoSRXh0ZXJuYWxJUFBvb2xTcGVjEnsKBWNpZHJzGAIgAygJQmziQQICBbpIXpIBWwgBEAEiVboBTgoTY2Fub25pY2FsX2lwdjRfY2lkchIdbXVzdCBiZSBhIGNhbm9uaWNhbCBJUHY0IENJRFIaGHRoaXMuaXNJcFByZWZpeCg0LCB0cnVlKXICEAGKtRgCCAESPwoJaXBfZmFtaWx5GAMgASgOMhkub3NhYy5wcml2YXRlLnYxLklQRmFtaWx5QhHiQQICBbpICYIBBhABIAAgAkoECAQQBVIXaW1wbGVtZW50YXRpb25fc3RyYXRlZ3ki8QEKFEV4dGVybmFsSVBQb29sU3RhdHVzEj8KBXN0YXRlGAEgASgOMiQub3NhYy5wcml2YXRlLnYxLkV4dGVybmFsSVBQb29sU3RhdGVCCuJBAQOKtRgCCAESIAoHbWVzc2FnZRgCIAEoCUIK4kEBA4q1GAIIAUgAiAEBEhcKA2h1YhgDIAEoCUIK4kEBA4q1GAIIARIZCgV0b3RhbBgEIAEoA0IK4kEBA4q1GAIIARIdCglhbGxvY2F0ZWQYBSABKANCCuJBAQOKtRgCCAESFwoJYXZhaWxhYmxlGAYgASgDQgTiQQEDQgoKCF9tZXNzYWdlIlQKF0V4dGVybmFsSVBQb29sUmVmZXJlbmNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIOCgZ0ZW5hbnQYBCABKAkq/wEKE0V4dGVybmFsSVBQb29sU3RhdGUSJgoiRVhURVJOQUxfSVBfUE9PTF9TVEFURV9VTlNQRUNJRklFRBAAEiIKHkVYVEVSTkFMX0lQX1BPT0xfU1RBVEVfUEVORElORxABEiAKHEVYVEVSTkFMX0lQX1BPT0xfU1RBVEVfUkVBRFkQAhIhCh1FWFRFUk5BTF9JUF9QT09MX1NUQVRFX0ZBSUxFRBADEiMKH0VYVEVSTkFMX0lQX1BPT0xfU1RBVEVfREVMRVRJTkcQBBoGirUYAggBIgQIBRAFKiRFWFRFUk5BTF9JUF9QT09MX1NUQVRFX0RFTEVURV9GQUlMRURCFIq1GBASDm9zYWMucHVibGljLnYxYgZwcm90bzM", [file_cleanapi_cleanapi, file_buf_validate_validate, file_google_api_field_behavior, file_osac_private_v1_ip_family_type, file_osac_private_v1_metadata_type]);
 
 /**
  * Represents a pool of external IP addresses available for allocation.
  *
- * Each ExternalIPPool supports a single IP family (IPv4 or IPv6). The pool contains one or more CIDR
- * ranges from which individual ExternalIP addresses are allocated. Pools are provider-managed
+ * Each ExternalIPPool currently supports one canonical IPv4 CIDR from which individual ExternalIP addresses are
+ * allocated. Pools are provider-managed
  * resources created by administrators through the private API.
  *
  * "External" means external to the VirtualNetwork. The addresses may be internet-routable or
  * data-center-routable depending on the deployment topology (e.g., air-gapped environments).
- *
- * The implementation_strategy field determines how IPs from this pool are advertised on the target
- * cluster (e.g., MetalLB L2 mode). This field is set by the system and is not user-configurable.
  *
  * Capacity tracking fields in the status (total, allocated, available) reflect the current utilization
  * of the pool across all its CIDR ranges.
@@ -96,13 +94,12 @@ export const ExternalIPPoolSchema: GenMessage<ExternalIPPool> = /*@__PURE__*/
  */
 export type ExternalIPPoolSpec = Message<"osac.private.v1.ExternalIPPoolSpec"> & {
   /**
-   * CIDR ranges for this pool. Required and immutable after creation.
+   * The single canonical IPv4 CIDR for this pool. Required and immutable after creation.
    *
-   * Each entry must be valid CIDR notation matching the declared ip_family. All CIDRs must be
-   * the same IP family. CIDRs must not overlap with CIDRs in other pools.
+   * The CIDR must use canonical network notation with no host bits set. It must not overlap with
+   * CIDRs in other pools.
    *
-   * Example (IPv4): ["192.168.1.0/24", "10.0.5.0/28"]
-   * Example (IPv6): ["2001:db8::/64"]
+   * Example: ["192.168.1.0/24"]
    *
    * @generated from field: repeated string cidrs = 2;
    */
@@ -111,22 +108,11 @@ export type ExternalIPPoolSpec = Message<"osac.private.v1.ExternalIPPoolSpec"> &
   /**
    * IP address family for this pool. Required and immutable after creation.
    *
-   * Determines whether the CIDRs in this pool are IPv4 or IPv6. All CIDRs must match this
-   * family. A single pool cannot mix IPv4 and IPv6 ranges.
+   * The only supported family is IP_FAMILY_IPV4. IPv6 and unspecified-family pools are rejected.
    *
    * @generated from field: osac.private.v1.IPFamily ip_family = 3;
    */
   ipFamily: IPFamily;
-
-  /**
-   * Backend strategy used to advertise IPs from this pool on the target cluster.
-   *
-   * Set by the system based on cluster configuration. Not user-configurable. Currently the
-   * only supported strategy is "metallb-l2" (MetalLB Layer 2 advertisement mode).
-   *
-   * @generated from field: string implementation_strategy = 4;
-   */
-  implementationStrategy: string;
 };
 
 /**
@@ -229,9 +215,12 @@ export type ExternalIPPoolReference = Message<"osac.private.v1.ExternalIPPoolRef
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * ExternalIPPools live in the "shared" tenant and are platform-scoped. A name
+   * reference can omit tenant; an ID reference needs no selector.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**
@@ -302,17 +291,6 @@ export enum ExternalIPPoolState {
    * @generated from enum value: EXTERNAL_IP_POOL_STATE_DELETING = 4;
    */
   EXTERNAL_IP_POOL_STATE_DELETING = 4,
-
-  /**
-   * The pool deletion has failed.
-   *
-   * The deprovision operation encountered an error and could not complete. The status.message
-   * field contains error details. Manual intervention may be required before retrying deletion.
-   * No CRD phase equivalent (follows the Subnet pattern for proto-level tracking).
-   *
-   * @generated from enum value: EXTERNAL_IP_POOL_STATE_DELETE_FAILED = 5;
-   */
-  EXTERNAL_IP_POOL_STATE_DELETE_FAILED = 5,
 }
 
 /**

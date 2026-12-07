@@ -27,7 +27,7 @@ const clusterCatalogItem: ClusterCatalogItem = {
     id: 'tpl-openshift-4',
     name: '',
     project: '',
-    shared: false,
+    tenant: 'foo',
   },
   published: true,
   fieldDefinitions: [
@@ -72,7 +72,7 @@ describe('buildClusterCreatePayload', () => {
     expect(buildClusterCreatePayload(values, clusterCatalogItem)).toEqual({
       metadata: { name: 'my-cluster', project: '' },
       spec: {
-        catalogItem: { id: clusterCatalogItem.id },
+        catalogItem: { id: clusterCatalogItem.id, tenant: 'foo' },
         sshPublicKey: 'ssh-rsa AAAA',
         pullSecretSecret: { name: 'pull-secret' },
         version: { name: '4-17-0' },
@@ -102,7 +102,7 @@ describe('buildClusterCreatePayload', () => {
 
     const payload = buildClusterCreatePayload(values, clusterCatalogItem);
     expect(payload.spec).toEqual({
-      catalogItem: { id: clusterCatalogItem.id },
+      catalogItem: { id: clusterCatalogItem.id, tenant: 'foo' },
       pullSecretSecret: { name: 'secret' },
     });
     expect(payload.spec).not.toHaveProperty('version');

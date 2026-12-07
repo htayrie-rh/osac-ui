@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { Alert, Button, FormSection, Stack, StackItem } from '@patternfly/react-core';
-import { useField } from 'formik';
+import { useField, useFormikContext } from 'formik';
 
 import { type ClusterCatalogItem } from '@osac/types';
 
 import ClusterNodeSetsArrayField from './ClusterNodeSetsArrayField';
-import { CLUSTER_VERSION_WIRE_PATH } from './fields';
+import { CLUSTER_VERSION_WIRE_PATH, type ClusterWizardValues } from './fields';
 import { findVersionByName, isDeprecatedVersion, versionDisplayName } from './versionUtils';
 import {
   CLUSTER_VERSION_ACTIVE_LIST_FILTER,
@@ -23,6 +23,7 @@ interface Props {
 
 const ClusterConfigurationStep = ({ catalogItem }: Props) => {
   const { t } = useTranslation();
+  const { setFieldValue } = useFormikContext<ClusterWizardValues>();
 
   const {
     data: versions = [],
@@ -86,6 +87,10 @@ const ClusterConfigurationStep = ({ catalogItem }: Props) => {
             isDisabled={!versionOverlay.editable}
             placeholder={t('Select a version')}
             options={versionOptions}
+            onSelect={(name) => {
+              const selected = versions.find((version) => version.metadata?.name === name);
+              void setFieldValue('spec.versionTenant', selected?.metadata?.tenant ?? '');
+            }}
           />
           {isSelectedDeprecated ? (
             <Alert

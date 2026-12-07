@@ -18,6 +18,7 @@
 import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
+import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { Timestamp } from "../../../google/protobuf/timestamp_pb";
 import { file_google_protobuf_timestamp } from "../../../google/protobuf/timestamp_pb";
 import type { Metadata } from "./metadata_type_pb";
@@ -28,7 +29,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/public/v1/disk_image_type.proto.
  */
 export const file_osac_public_v1_disk_image_type: GenFile = /*@__PURE__*/
-  fileDesc("CiRvc2FjL3B1YmxpYy92MS9kaXNrX2ltYWdlX3R5cGUucHJvdG8SDm9zYWMucHVibGljLnYxIo0BChREaXNrSW1hZ2VEZXByZWNhdGlvbhI5ChVkZXByZWNhdGlvbl90aW1lc3RhbXAYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjoKFm9ic29sZXNjZW5jZV90aW1lc3RhbXAYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIqEBCglEaXNrSW1hZ2USCgoCaWQYASABKAkSKgoIbWV0YWRhdGEYAiABKAsyGC5vc2FjLnB1YmxpYy52MS5NZXRhZGF0YRIrCgRzcGVjGAMgASgLMh0ub3NhYy5wdWJsaWMudjEuRGlza0ltYWdlU3BlYxIvCgZzdGF0dXMYBCABKAsyHy5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VTdGF0dXMi5AIKDURpc2tJbWFnZVNwZWMSOQoLc291cmNlX3R5cGUYASABKA4yGi5vc2FjLnB1YmxpYy52MS5Tb3VyY2VUeXBlQgi6SAWCAQIQARIbCgpzb3VyY2VfcmVmGAIgASgJQge6SARyAhABEkAKD2d1ZXN0X29zX2ZhbWlseRgDIAEoDjIdLm9zYWMucHVibGljLnYxLkd1ZXN0T1NGYW1pbHlCCLpIBYIBAhABEkcKDGFyY2hpdGVjdHVyZRgEIAMoDjIcLm9zYWMucHVibGljLnYxLkFyY2hpdGVjdHVyZUITukgQkgENCAEYASIHggEEEAEgABI1CglsaWZlY3ljbGUYBSABKA4yIi5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VMaWZlY3ljbGUSOQoLZGVwcmVjYXRpb24YBiABKAsyJC5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VEZXByZWNhdGlvbiIRCg9EaXNrSW1hZ2VTdGF0dXMiTwoSRGlza0ltYWdlUmVmZXJlbmNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIOCgZzaGFyZWQYBCABKAgqpgEKEkRpc2tJbWFnZUxpZmVjeWNsZRIkCiBESVNLX0lNQUdFX0xJRkVDWUNMRV9VTlNQRUNJRklFRBAAEiIKHkRJU0tfSU1BR0VfTElGRUNZQ0xFX0FWQUlMQUJMRRABEiMKH0RJU0tfSU1BR0VfTElGRUNZQ0xFX0RFUFJFQ0FURUQQAhIhCh1ESVNLX0lNQUdFX0xJRkVDWUNMRV9PQlNPTEVURRADKmgKDUd1ZXN0T1NGYW1pbHkSHwobR1VFU1RfT1NfRkFNSUxZX1VOU1BFQ0lGSUVEEAASGQoVR1VFU1RfT1NfRkFNSUxZX0xJTlVYEAESGwoXR1VFU1RfT1NfRkFNSUxZX1dJTkRPV1MQAip0CgxBcmNoaXRlY3R1cmUSHAoYQVJDSElURUNUVVJFX1VOU1BFQ0lGSUVEEAASFgoSQVJDSElURUNUVVJFX0FNRDY0EAESFgoSQVJDSElURUNUVVJFX0FSTTY0EAISFgoSQVJDSElURUNUVVJFX1MzOTBYEAMqQwoKU291cmNlVHlwZRIbChdTT1VSQ0VfVFlQRV9VTlNQRUNJRklFRBAAEhgKFFNPVVJDRV9UWVBFX1JFR0lTVFJZEAFiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp, file_osac_public_v1_metadata_type]);
+  fileDesc("CiRvc2FjL3B1YmxpYy92MS9kaXNrX2ltYWdlX3R5cGUucHJvdG8SDm9zYWMucHVibGljLnYxIo0BChREaXNrSW1hZ2VEZXByZWNhdGlvbhI5ChVkZXByZWNhdGlvbl90aW1lc3RhbXAYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjoKFm9ic29sZXNjZW5jZV90aW1lc3RhbXAYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIqcBCglEaXNrSW1hZ2USCgoCaWQYASABKAkSKgoIbWV0YWRhdGEYAiABKAsyGC5vc2FjLnB1YmxpYy52MS5NZXRhZGF0YRIrCgRzcGVjGAMgASgLMh0ub3NhYy5wdWJsaWMudjEuRGlza0ltYWdlU3BlYxI1CgZzdGF0dXMYBCABKAsyHy5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VTdGF0dXNCBOJBAQMirgMKDURpc2tJbWFnZVNwZWMSOQoLc291cmNlX3R5cGUYASABKA4yGi5vc2FjLnB1YmxpYy52MS5Tb3VyY2VUeXBlQgi6SAWCAQIQARIbCgpzb3VyY2VfcmVmGAIgASgJQge6SARyAhABEkAKD2d1ZXN0X29zX2ZhbWlseRgDIAEoDjIdLm9zYWMucHVibGljLnYxLkd1ZXN0T1NGYW1pbHlCCLpIBYIBAhABEkcKDGFyY2hpdGVjdHVyZRgEIAMoDjIcLm9zYWMucHVibGljLnYxLkFyY2hpdGVjdHVyZUITukgQkgENCAEYASIHggEEEAEgABI1CglsaWZlY3ljbGUYBSABKA4yIi5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VMaWZlY3ljbGUSOQoLZGVwcmVjYXRpb24YBiABKAsyJC5vc2FjLnB1YmxpYy52MS5EaXNrSW1hZ2VEZXByZWNhdGlvbhIoCht1ZWZpX3NlY3VyZV9ib290X2NvbXBhdGlibGUYByABKAhIAIgBAUIeChxfdWVmaV9zZWN1cmVfYm9vdF9jb21wYXRpYmxlIhEKD0Rpc2tJbWFnZVN0YXR1cyJPChJEaXNrSW1hZ2VSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCSqmAQoSRGlza0ltYWdlTGlmZWN5Y2xlEiQKIERJU0tfSU1BR0VfTElGRUNZQ0xFX1VOU1BFQ0lGSUVEEAASIgoeRElTS19JTUFHRV9MSUZFQ1lDTEVfQVZBSUxBQkxFEAESIwofRElTS19JTUFHRV9MSUZFQ1lDTEVfREVQUkVDQVRFRBACEiEKHURJU0tfSU1BR0VfTElGRUNZQ0xFX09CU09MRVRFEAMqaAoNR3Vlc3RPU0ZhbWlseRIfChtHVUVTVF9PU19GQU1JTFlfVU5TUEVDSUZJRUQQABIZChVHVUVTVF9PU19GQU1JTFlfTElOVVgQARIbChdHVUVTVF9PU19GQU1JTFlfV0lORE9XUxACKnQKDEFyY2hpdGVjdHVyZRIcChhBUkNISVRFQ1RVUkVfVU5TUEVDSUZJRUQQABIWChJBUkNISVRFQ1RVUkVfQU1ENjQQARIWChJBUkNISVRFQ1RVUkVfQVJNNjQQAhIWChJBUkNISVRFQ1RVUkVfUzM5MFgQAypDCgpTb3VyY2VUeXBlEhsKF1NPVVJDRV9UWVBFX1VOU1BFQ0lGSUVEEAASGAoUU09VUkNFX1RZUEVfUkVHSVNUUlkQAWIGcHJvdG8z", [file_buf_validate_validate, file_google_api_field_behavior, file_google_protobuf_timestamp, file_osac_public_v1_metadata_type]);
 
 /**
  * Contains deprecation details for a disk image.
@@ -113,8 +114,8 @@ export const DiskImageSchema: GenMessage<DiskImage> = /*@__PURE__*/
  * Defines the desired configuration for a DiskImage.
  *
  * The spec contains admin-specified parameters that define the disk image. The `source_type`, `source_ref`,
- * and `guest_os_family` fields are immutable after creation. The `architecture`, `lifecycle`, and `deprecation`
- * fields may be updated.
+ * and `guest_os_family` fields are immutable after creation. The `architecture`, `lifecycle`, `deprecation`,
+ * and `uefi_secure_boot_compatible` fields may be updated.
  *
  * @generated from message osac.public.v1.DiskImageSpec
  */
@@ -141,7 +142,7 @@ export type DiskImageSpec = Message<"osac.public.v1.DiskImageSpec"> & {
   guestOsFamily: GuestOSFamily;
 
   /**
-   * CPU architectures supported by the disk image. Informational metadata only.
+   * CPU architectures supported by the disk image.
    *
    * @generated from field: repeated osac.public.v1.Architecture architecture = 4;
    */
@@ -160,6 +161,13 @@ export type DiskImageSpec = Message<"osac.public.v1.DiskImageSpec"> & {
    * @generated from field: osac.public.v1.DiskImageDeprecation deprecation = 6;
    */
   deprecation?: DiskImageDeprecation | undefined;
+
+  /**
+   * Whether the disk image is compatible with UEFI Secure Boot. Absence means incompatible.
+   *
+   * @generated from field: optional bool uefi_secure_boot_compatible = 7;
+   */
+  uefiSecureBootCompatible?: boolean | undefined;
 };
 
 /**
@@ -208,9 +216,11 @@ export type DiskImageReference = Message<"osac.public.v1.DiskImageReference"> & 
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**

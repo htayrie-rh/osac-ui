@@ -14,6 +14,7 @@ export const createEmptyClusterValues = (): ClusterWizardValues => ({
       name: '',
     },
     versionName: '',
+    versionTenant: '',
     nodeSetRows: [createEmptyNodeSetRow()],
     network: {
       podCidr: '',
@@ -29,6 +30,7 @@ export const buildClusterCreatePayload = (
   const spec: MessageInitShape<typeof ClusterSchema>['spec'] = {
     catalogItem: {
       id: catalogItem.id,
+      ...(catalogItem.metadata?.tenant ? { tenant: catalogItem.metadata.tenant } : {}),
     },
     pullSecretSecret: {
       name: values.spec.pullSecretSecret.name,
@@ -41,12 +43,15 @@ export const buildClusterCreatePayload = (
   }
 
   if (values.spec.versionName) {
-    spec.version = { name: values.spec.versionName };
+    spec.version = {
+      name: values.spec.versionName,
+      ...(values.spec.versionTenant ? { tenant: values.spec.versionTenant } : {}),
+    };
   }
 
   const nodeSets = Object.create(null) as Record<
     string,
-    { hostType: { id: string }; size: number }
+    { hostType: { id: string; tenant?: string }; size: number }
   >;
   for (const row of values.spec.nodeSetRows) {
     const nodeSetId = row.name.trim();
@@ -55,7 +60,13 @@ export const buildClusterCreatePayload = (
     if (!nodeSetId || !hostTypeId || !Number.isFinite(size) || size <= 0) {
       continue;
     }
-    nodeSets[nodeSetId] = { hostType: { id: hostTypeId }, size };
+    nodeSets[nodeSetId] = {
+      hostType: {
+        id: hostTypeId,
+        ...(row.hostTypeTenant ? { tenant: row.hostTypeTenant } : {}),
+      },
+      size,
+    };
   }
   if (Object.keys(nodeSets).length > 0) {
     spec.nodeSets = nodeSets;

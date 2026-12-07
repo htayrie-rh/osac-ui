@@ -41,7 +41,8 @@ export const useBareMetalInstanceAdapter = (): CatalogProvisionAdapter<
         };
       },
       getInitialValues: (_catalogItem) => createEmptyBareMetalInstanceValues(),
-      buildCreatePayload: (values) => buildBareMetalInstanceCreatePayload(values),
+      buildCreatePayload: (values, catalogItem) =>
+        buildBareMetalInstanceCreatePayload(values, catalogItem),
       ConfigurationStep: BareMetalConfigurationStep,
       GeneralStep: BareMetalGeneralStep,
       NetworkingStep: BareMetalNetworkingStep,

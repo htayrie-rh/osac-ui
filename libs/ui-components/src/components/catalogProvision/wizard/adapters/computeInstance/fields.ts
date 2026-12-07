@@ -20,6 +20,7 @@ export interface ComputeInstanceWizardValues {
   spec: {
     sshPublicKey: string;
     instanceType: string;
+    instanceTypeTenant?: string;
     userData: string;
     bootDisk: ComputeInstanceDiskValues;
     additionalDisks: ComputeInstanceDiskValues[];

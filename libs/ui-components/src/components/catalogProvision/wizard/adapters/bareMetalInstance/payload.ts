@@ -4,12 +4,14 @@ import {
   BareMetalInstanceRunStrategy,
   BareMetalInstanceSchema,
   BareMetalNetworkAttachmentSchema,
+  type BareMetalInstanceCatalogItem,
 } from '@osac/types';
 
 import type { BareMetalInstanceWizardValues } from './fields';
 
 export const buildBareMetalInstanceCreatePayload = (
   values: BareMetalInstanceWizardValues,
+  catalogItem: BareMetalInstanceCatalogItem,
 ): MessageInitShape<typeof BareMetalInstanceSchema> => {
   const sshKey = values.spec.sshKey.trim();
   const userData = values.spec.userData.trim();
@@ -19,12 +21,14 @@ export const buildBareMetalInstanceCreatePayload = (
     spec: {
       catalogItem: {
         id: values.catalogItemId,
+        ...(catalogItem.metadata?.tenant ? { tenant: catalogItem.metadata.tenant } : {}),
       },
       runStrategy: BareMetalInstanceRunStrategy.ALWAYS,
       ...(sshKey && { sshPublicKey: sshKey }),
       ...(userData && { userData }),
       instanceType: {
         name: values.spec.instanceType.name,
+        tenant: 'shared',
       },
     },
   };

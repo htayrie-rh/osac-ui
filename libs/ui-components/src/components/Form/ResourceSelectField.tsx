@@ -26,7 +26,7 @@ export { emptyResourceSelectValue } from './resourceSelectValue';
 
 export interface ResourceListItem {
   id: string;
-  metadata?: { name?: string };
+  metadata?: { name?: string; tenant?: string };
 }
 
 export interface ResourceSelectFieldProps {
@@ -49,6 +49,7 @@ export interface ResourceSelectFieldProps {
 const resourceFromItem = (item: ResourceListItem): ResourceSelectValue => ({
   id: item.id,
   name: item.metadata?.name ?? '',
+  ...(item.metadata?.tenant ? { tenant: item.metadata.tenant } : {}),
 });
 
 export const ResourceSelectField = ({

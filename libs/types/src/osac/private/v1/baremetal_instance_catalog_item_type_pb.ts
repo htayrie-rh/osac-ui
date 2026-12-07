@@ -20,9 +20,7 @@ import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_cleanapi_cleanapi } from "../../../cleanapi/cleanapi_pb";
 import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
-import type { FieldDefinition } from "./field_definition_type_pb";
-import { file_osac_private_v1_field_definition_type } from "./field_definition_type_pb";
-import type { BareMetalInstanceImageFieldPolicy, BareMetalInstanceRunStrategyFieldPolicy, BareMetalInstanceTypeLocalReferenceFieldPolicy, BareMetalNetworkAttachmentListFieldPolicy, BoolFieldPolicy, DiskImageReferenceFieldPolicy, StringFieldPolicy, TemplateParameterPolicy } from "./field_policy_type_pb";
+import type { BareMetalInstanceRunStrategyFieldPolicy, BareMetalInstanceTypeReferenceFieldPolicy, BareMetalNetworkAttachmentListFieldPolicy, BoolFieldPolicy, DiskImageReferenceFieldPolicy, FullSecretReferenceFieldPolicy, TemplateParameterPolicy, UserDataSourceFieldPolicy } from "./field_policy_type_pb";
 import { file_osac_private_v1_field_policy_type } from "./field_policy_type_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_private_v1_metadata_type } from "./metadata_type_pb";
@@ -34,7 +32,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/private/v1/baremetal_instance_catalog_item_type.proto.
  */
 export const file_osac_private_v1_baremetal_instance_catalog_item_type: GenFile = /*@__PURE__*/
-  fileDesc("Cjpvc2FjL3ByaXZhdGUvdjEvYmFyZW1ldGFsX2luc3RhbmNlX2NhdGFsb2dfaXRlbV90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEiygQKHEJhcmVNZXRhbEluc3RhbmNlQ2F0YWxvZ0l0ZW0SCgoCaWQYASABKAkSKwoIbWV0YWRhdGEYAiABKAsyGS5vc2FjLnByaXZhdGUudjEuTWV0YWRhdGESDQoFdGl0bGUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSUwoIdGVtcGxhdGUYBSABKAsyMy5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VUZW1wbGF0ZVJlZmVyZW5jZUIM4EEC4EEFukgDyAEBEhEKCXB1Ymxpc2hlZBgGIAEoCBIWCgZ0ZW5hbnQYByABKAlCBoq1GAIIARI/ChFmaWVsZF9kZWZpbml0aW9ucxgIIAMoCzIgLm9zYWMucHJpdmF0ZS52MS5GaWVsZERlZmluaXRpb25CAhgBEmIKE3RlbXBsYXRlX3BhcmFtZXRlcnMYCSADKAsyRS5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VDYXRhbG9nSXRlbS5UZW1wbGF0ZVBhcmFtZXRlcnNFbnRyeRJDCgZmaWVsZHMYCiABKAsyMy5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VDYXRhbG9nSXRlbUZpZWxkcxpjChdUZW1wbGF0ZVBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSNwoFdmFsdWUYAiABKAsyKC5vc2FjLnByaXZhdGUudjEuVGVtcGxhdGVQYXJhbWV0ZXJQb2xpY3k6AjgBIuYECiJCYXJlTWV0YWxJbnN0YW5jZUNhdGFsb2dJdGVtRmllbGRzEjoKDnNzaF9wdWJsaWNfa2V5GAEgASgLMiIub3NhYy5wcml2YXRlLnYxLlN0cmluZ0ZpZWxkUG9saWN5EjUKCXVzZXJfZGF0YRgCIAEoCzIiLm9zYWMucHJpdmF0ZS52MS5TdHJpbmdGaWVsZFBvbGljeRJOCgxydW5fc3RyYXRlZ3kYAyABKAsyOC5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VSdW5TdHJhdGVneUZpZWxkUG9saWN5EkEKBWltYWdlGAQgASgLMjIub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbEluc3RhbmNlSW1hZ2VGaWVsZFBvbGljeRJXChNuZXR3b3JrX2F0dGFjaG1lbnRzGAUgASgLMjoub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbE5ldHdvcmtBdHRhY2htZW50TGlzdEZpZWxkUG9saWN5EkUKG2F1dG9fZXh0ZXJuYWxfaXBfYXR0YWNobWVudBgGIAEoCzIgLm9zYWMucHJpdmF0ZS52MS5Cb29sRmllbGRQb2xpY3kSVgoNaW5zdGFuY2VfdHlwZRgHIAEoCzI/Lm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxJbnN0YW5jZVR5cGVMb2NhbFJlZmVyZW5jZUZpZWxkUG9saWN5EkIKCmRpc2tfaW1hZ2UYCCABKAsyLi5vc2FjLnByaXZhdGUudjEuRGlza0ltYWdlUmVmZXJlbmNlRmllbGRQb2xpY3kiYgolQmFyZU1ldGFsSW5zdGFuY2VDYXRhbG9nSXRlbVJlZmVyZW5jZRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB3Byb2plY3QYAyABKAkSDgoGc2hhcmVkGAQgASgIQhSKtRgQEg5vc2FjLnB1YmxpYy52MWIGcHJvdG8z", [file_buf_validate_validate, file_cleanapi_cleanapi, file_google_api_field_behavior, file_osac_private_v1_field_definition_type, file_osac_private_v1_field_policy_type, file_osac_private_v1_metadata_type, file_osac_private_v1_baremetal_instance_template_type]);
+  fileDesc("Cjpvc2FjL3ByaXZhdGUvdjEvYmFyZW1ldGFsX2luc3RhbmNlX2NhdGFsb2dfaXRlbV90eXBlLnByb3RvEg9vc2FjLnByaXZhdGUudjEilwQKHEJhcmVNZXRhbEluc3RhbmNlQ2F0YWxvZ0l0ZW0SCgoCaWQYASABKAkSKwoIbWV0YWRhdGEYAiABKAsyGS5vc2FjLnByaXZhdGUudjEuTWV0YWRhdGESDQoFdGl0bGUYAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSUgoIdGVtcGxhdGUYBSABKAsyMy5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VUZW1wbGF0ZVJlZmVyZW5jZUIL4kECAgW6SAPIAQESEQoJcHVibGlzaGVkGAYgASgIEmIKE3RlbXBsYXRlX3BhcmFtZXRlcnMYCSADKAsyRS5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VDYXRhbG9nSXRlbS5UZW1wbGF0ZVBhcmFtZXRlcnNFbnRyeRJDCgZmaWVsZHMYCiABKAsyMy5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VDYXRhbG9nSXRlbUZpZWxkcxpjChdUZW1wbGF0ZVBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSNwoFdmFsdWUYAiABKAsyKC5vc2FjLnByaXZhdGUudjEuVGVtcGxhdGVQYXJhbWV0ZXJQb2xpY3k6AjgBSgQIBxAISgQICBAJUgZ0ZW5hbnRSEWZpZWxkX2RlZmluaXRpb25zIv8ECiJCYXJlTWV0YWxJbnN0YW5jZUNhdGFsb2dJdGVtRmllbGRzEk4KDHJ1bl9zdHJhdGVneRgDIAEoCzI4Lm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxJbnN0YW5jZVJ1blN0cmF0ZWd5RmllbGRQb2xpY3kSVwoTbmV0d29ya19hdHRhY2htZW50cxgFIAEoCzI6Lm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxOZXR3b3JrQXR0YWNobWVudExpc3RGaWVsZFBvbGljeRJFChthdXRvX2V4dGVybmFsX2lwX2F0dGFjaG1lbnQYBiABKAsyIC5vc2FjLnByaXZhdGUudjEuQm9vbEZpZWxkUG9saWN5ElEKDWluc3RhbmNlX3R5cGUYByABKAsyOi5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSW5zdGFuY2VUeXBlUmVmZXJlbmNlRmllbGRQb2xpY3kSQgoKZGlza19pbWFnZRgIIAEoCzIuLm9zYWMucHJpdmF0ZS52MS5EaXNrSW1hZ2VSZWZlcmVuY2VGaWVsZFBvbGljeRJEChB1c2VyX2RhdGFfc291cmNlGAogASgLMioub3NhYy5wcml2YXRlLnYxLlVzZXJEYXRhU291cmNlRmllbGRQb2xpY3kSQAoHc3NoX2tleRgLIAEoCzIvLm9zYWMucHJpdmF0ZS52MS5GdWxsU2VjcmV0UmVmZXJlbmNlRmllbGRQb2xpY3lKBAgBEAJKBAgCEANKBAgEEAVKBAgJEApSDnNzaF9wdWJsaWNfa2V5Ugl1c2VyX2RhdGFSBWltYWdlUhB1c2VyX2RhdGFfc2VjcmV0ImIKJUJhcmVNZXRhbEluc3RhbmNlQ2F0YWxvZ0l0ZW1SZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCUIUirUYEBIOb3NhYy5wdWJsaWMudjFiBnByb3RvMw", [file_buf_validate_validate, file_cleanapi_cleanapi, file_google_api_field_behavior, file_osac_private_v1_field_policy_type, file_osac_private_v1_metadata_type, file_osac_private_v1_baremetal_instance_template_type]);
 
 /**
  * A bare metal instance catalog item defines a curated hardware offering that references an underlying bare metal
@@ -79,27 +77,11 @@ export type BareMetalInstanceCatalogItem = Message<"osac.private.v1.BareMetalIns
   template?: BareMetalInstanceTemplateReference | undefined;
 
   /**
-   * Whether this catalog item is published and visible to tenants.
+   * Whether this catalog item is available for provisioning. Drafts retain ordinary tenant/project visibility.
    *
    * @generated from field: bool published = 6;
    */
   published: boolean;
-
-  /**
-   * Tenant scope for this catalog item. An empty string means the item is global and visible to all tenants.
-   *
-   * @generated from field: string tenant = 7;
-   */
-  tenant: string;
-
-  /**
-   * Deprecated: definitions of the fields that users can or cannot set when creating a resource from this catalog item.
-   * Use `fields` and `template_parameters` instead.
-   *
-   * @generated from field: repeated osac.private.v1.FieldDefinition field_definitions = 8 [deprecated = true];
-   * @deprecated
-   */
-  fieldDefinitions: FieldDefinition[];
 
   /**
    * Policies that govern template parameters during resource creation.
@@ -130,24 +112,9 @@ export const BareMetalInstanceCatalogItemSchema: GenMessage<BareMetalInstanceCat
  */
 export type BareMetalInstanceCatalogItemFields = Message<"osac.private.v1.BareMetalInstanceCatalogItemFields"> & {
   /**
-   * @generated from field: osac.private.v1.StringFieldPolicy ssh_public_key = 1;
-   */
-  sshPublicKey?: StringFieldPolicy | undefined;
-
-  /**
-   * @generated from field: osac.private.v1.StringFieldPolicy user_data = 2;
-   */
-  userData?: StringFieldPolicy | undefined;
-
-  /**
    * @generated from field: osac.private.v1.BareMetalInstanceRunStrategyFieldPolicy run_strategy = 3;
    */
   runStrategy?: BareMetalInstanceRunStrategyFieldPolicy | undefined;
-
-  /**
-   * @generated from field: osac.private.v1.BareMetalInstanceImageFieldPolicy image = 4;
-   */
-  image?: BareMetalInstanceImageFieldPolicy | undefined;
 
   /**
    * @generated from field: osac.private.v1.BareMetalNetworkAttachmentListFieldPolicy network_attachments = 5;
@@ -162,9 +129,9 @@ export type BareMetalInstanceCatalogItemFields = Message<"osac.private.v1.BareMe
   /**
    * Policy for the bare metal instance type selected for host placement.
    *
-   * @generated from field: osac.private.v1.BareMetalInstanceTypeLocalReferenceFieldPolicy instance_type = 7;
+   * @generated from field: osac.private.v1.BareMetalInstanceTypeReferenceFieldPolicy instance_type = 7;
    */
-  instanceType?: BareMetalInstanceTypeLocalReferenceFieldPolicy | undefined;
+  instanceType?: BareMetalInstanceTypeReferenceFieldPolicy | undefined;
 
   /**
    * Policy for the DiskImage used to provision the instance.
@@ -172,6 +139,20 @@ export type BareMetalInstanceCatalogItemFields = Message<"osac.private.v1.BareMe
    * @generated from field: osac.private.v1.DiskImageReferenceFieldPolicy disk_image = 8;
    */
   diskImage?: DiskImageReferenceFieldPolicy | undefined;
+
+  /**
+   * Governs the complete user data source, including selection of inline content or a Secret.
+   *
+   * @generated from field: osac.private.v1.UserDataSourceFieldPolicy user_data_source = 10;
+   */
+  userDataSource?: UserDataSourceFieldPolicy | undefined;
+
+  /**
+   * Optional tenant-scoped SSH public key Secret reference for bare metal access.
+   *
+   * @generated from field: osac.private.v1.FullSecretReferenceFieldPolicy ssh_key = 11;
+   */
+  sshKey?: FullSecretReferenceFieldPolicy | undefined;
 };
 
 /**
@@ -203,9 +184,11 @@ export type BareMetalInstanceCatalogItemReference = Message<"osac.private.v1.Bar
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**

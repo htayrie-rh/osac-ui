@@ -19,15 +19,17 @@ import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_cleanapi_cleanapi } from "../../../cleanapi/cleanapi_pb";
+import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_private_v1_metadata_type } from "./metadata_type_pb";
+import { file_osac_private_v1_quota_type } from "./quota_type_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file osac/private/v1/baremetal_instance_type_type.proto.
  */
 export const file_osac_private_v1_baremetal_instance_type_type: GenFile = /*@__PURE__*/
-  fileDesc("CjJvc2FjL3ByaXZhdGUvdjEvYmFyZW1ldGFsX2luc3RhbmNlX3R5cGVfdHlwZS5wcm90bxIPb3NhYy5wcml2YXRlLnYxItABChVCYXJlTWV0YWxJbnN0YW5jZVR5cGUSCgoCaWQYASABKAkSKwoIbWV0YWRhdGEYAiABKAsyGS5vc2FjLnByaXZhdGUudjEuTWV0YWRhdGESQAoEc3BlYxgDIAEoCzIqLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxJbnN0YW5jZVR5cGVTcGVjQga6SAPIAQESPAoGc3RhdHVzGAQgASgLMiwub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbEluc3RhbmNlVHlwZVN0YXR1cyLGAQoZQmFyZU1ldGFsSW5zdGFuY2VUeXBlU3BlYxJACghoYXJkd2FyZRgBIAEoCzImLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxIYXJkd2FyZVNwZWNCBrpIA8gBARITCgtkZXNjcmlwdGlvbhgCIAEoCRJSChNob3N0X2xhYmVsX3NlbGVjdG9yGAMgASgLMicub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbExhYmVsU2VsZWN0b3JCDLpIA8gBAYq1GAIIASIdChtCYXJlTWV0YWxJbnN0YW5jZVR5cGVTdGF0dXMirgEKFkJhcmVNZXRhbExhYmVsU2VsZWN0b3ISWAoMbWF0Y2hfbGFiZWxzGAEgAygLMjgub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbExhYmVsU2VsZWN0b3IuTWF0Y2hMYWJlbHNFbnRyeUIIukgFmgECCAEaMgoQTWF0Y2hMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBOgaKtRgCCAEiyAQKFUJhcmVNZXRhbEhhcmR3YXJlU3BlYxI2CgNjcHUYASABKAsyIS5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsQ1BVU3BlY0IGukgDyAEBEjwKBm1lbW9yeRgCIAEoCzIkLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxNZW1vcnlTcGVjQga6SAPIAQESMQoFZGlza3MYAyADKAsyIi5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsRGlza1NwZWMSPwoMYWNjZWxlcmF0b3JzGAQgAygLMikub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbEFjY2VsZXJhdG9yU3BlYxJACg1uZXR3b3JrX3BvcnRzGAUgAygLMikub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbE5ldHdvcmtQb3J0U3BlYxJOCgxjYXBhYmlsaXRpZXMYBiADKAsyOC5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsSGFyZHdhcmVTcGVjLkNhcGFiaWxpdGllc0VudHJ5GjMKEUNhcGFiaWxpdGllc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAE6frpIexp5CihoYXJkd2FyZV9zcGVjLm5ldHdvcmtfcG9ydHNfdW5pcXVlX25hbWVzEiFuZXR3b3JrIHBvcnQgbmFtZXMgbXVzdCBiZSB1bmlxdWUaKnRoaXMubmV0d29ya19wb3J0cy5tYXAocCwgcC5uYW1lKS51bmlxdWUoKSJ7ChBCYXJlTWV0YWxDUFVTcGVjEhYKBWNvcmVzGAEgASgFQge6SAQaAiAAEh0KDGFyY2hpdGVjdHVyZRgCIAEoCUIHukgEcgIQARINCgVtb2RlbBgDIAEoCRIhChB0aHJlYWRzX3Blcl9jb3JlGAQgASgFQge6SAQaAiAAIj4KE0JhcmVNZXRhbE1lbW9yeVNwZWMSGQoIdG90YWxfZ2IYASABKANCB7pIBCICIAASDAoEdHlwZRgCIAEoCSJkChFCYXJlTWV0YWxEaXNrU3BlYxIVCgR0eXBlGAEgASgJQge6SARyAhABEhwKC2NhcGFjaXR5X2diGAIgASgDQge6SAQiAiAAEhoKCWludGVyZmFjZRgDIAEoCUIHukgEcgIQASKYAQoYQmFyZU1ldGFsQWNjZWxlcmF0b3JTcGVjEhUKBHR5cGUYASABKAlCB7pIBHICEAESFgoFbW9kZWwYAiABKAlCB7pIBHICEAESEwoGdmVuZG9yGAMgASgJSACIAQESHwoJbWVtb3J5X2diGAQgASgFQge6SAQaAiAASAGIAQFCCQoHX3ZlbmRvckIMCgpfbWVtb3J5X2diIj8KI0JhcmVNZXRhbEluc3RhbmNlVHlwZUxvY2FsUmVmZXJlbmNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkidwoYQmFyZU1ldGFsTmV0d29ya1BvcnRTcGVjEhUKBG5hbWUYASABKAlCB7pIBHICEAESFQoEcm9sZRgCIAEoCUIHukgEcgIQARIVCgR0eXBlGAMgASgJQge6SARyAhABEhYKBXNwZWVkGAQgASgJQge6SARyAhABQhSKtRgQEg5vc2FjLnB1YmxpYy52MWIGcHJvdG8z", [file_buf_validate_validate, file_cleanapi_cleanapi, file_osac_private_v1_metadata_type]);
+  fileDesc("CjJvc2FjL3ByaXZhdGUvdjEvYmFyZW1ldGFsX2luc3RhbmNlX3R5cGVfdHlwZS5wcm90bxIPb3NhYy5wcml2YXRlLnYxIoICChVCYXJlTWV0YWxJbnN0YW5jZVR5cGUSCgoCaWQYASABKAkSKwoIbWV0YWRhdGEYAiABKAsyGS5vc2FjLnByaXZhdGUudjEuTWV0YWRhdGESQAoEc3BlYxgDIAEoCzIqLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxJbnN0YW5jZVR5cGVTcGVjQga6SAPIAQESQgoGc3RhdHVzGAQgASgLMiwub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbEluc3RhbmNlVHlwZVN0YXR1c0IE4kEBAzoqmrUYJgokYmFyZV9tZXRhbC5pbnN0YW5jZXMue21ldGFkYXRhLm5hbWV9IpECChlCYXJlTWV0YWxJbnN0YW5jZVR5cGVTcGVjEkAKCGhhcmR3YXJlGAEgASgLMiYub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbEhhcmR3YXJlU3BlY0IGukgDyAEBEhMKC2Rlc2NyaXB0aW9uGAIgASgJElIKE2hvc3RfbGFiZWxfc2VsZWN0b3IYAyABKAsyJy5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsTGFiZWxTZWxlY3RvckIMukgDyAEBirUYAggBEkkKD2ZhYnJpY19iaW5kaW5ncxgEIAEoCzIoLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxGYWJyaWNCaW5kaW5nc0IGirUYAggBIrcBChdCYXJlTWV0YWxGYWJyaWNCaW5kaW5ncxJhCgtldGhlcm5ldF9ldxgBIAMoCzI4Lm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxGYWJyaWNCaW5kaW5ncy5FdGhlcm5ldEV3RW50cnlCErpID5oBDCIEcgIQASoEcgIQARoxCg9FdGhlcm5ldEV3RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AToGirUYAggBIh0KG0JhcmVNZXRhbEluc3RhbmNlVHlwZVN0YXR1cyKuAQoWQmFyZU1ldGFsTGFiZWxTZWxlY3RvchJYCgxtYXRjaF9sYWJlbHMYASADKAsyOC5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsTGFiZWxTZWxlY3Rvci5NYXRjaExhYmVsc0VudHJ5Qgi6SAWaAQIIARoyChBNYXRjaExhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAE6Boq1GAIIASKpBgoVQmFyZU1ldGFsSGFyZHdhcmVTcGVjEjYKA2NwdRgBIAEoCzIhLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxDUFVTcGVjQga6SAPIAQESPAoGbWVtb3J5GAIgASgLMiQub3NhYy5wcml2YXRlLnYxLkJhcmVNZXRhbE1lbW9yeVNwZWNCBrpIA8gBARIxCgVkaXNrcxgDIAMoCzIiLm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxEaXNrU3BlYxI/CgxhY2NlbGVyYXRvcnMYBCADKAsyKS5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsQWNjZWxlcmF0b3JTcGVjEkAKDW5ldHdvcmtfcG9ydHMYBSADKAsyKS5vc2FjLnByaXZhdGUudjEuQmFyZU1ldGFsTmV0d29ya1BvcnRTcGVjEk4KDGNhcGFiaWxpdGllcxgGIAMoCzI4Lm9zYWMucHJpdmF0ZS52MS5CYXJlTWV0YWxIYXJkd2FyZVNwZWMuQ2FwYWJpbGl0aWVzRW50cnkSJwoadWVmaV9zZWN1cmVfYm9vdF9zdXBwb3J0ZWQYByABKAhIAIgBARozChFDYXBhYmlsaXRpZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBOpYCukiSAhp5CihoYXJkd2FyZV9zcGVjLm5ldHdvcmtfcG9ydHNfdW5pcXVlX25hbWVzEiFuZXR3b3JrIHBvcnQgbmFtZXMgbXVzdCBiZSB1bmlxdWUaKnRoaXMubmV0d29ya19wb3J0cy5tYXAocCwgcC5uYW1lKS51bmlxdWUoKRqUAQomaGFyZHdhcmVfc3BlYy5hdF9sZWFzdF9vbmVfZmFicmljX3BvcnQSOGF0IGxlYXN0IG9uZSBuZXR3b3JrIHBvcnQgd2l0aCByb2xlICdmYWJyaWMnIGlzIHJlcXVpcmVkGjB0aGlzLm5ldHdvcmtfcG9ydHMuZXhpc3RzKHAsIHAucm9sZSA9PSAnZmFicmljJylCHQobX3VlZmlfc2VjdXJlX2Jvb3Rfc3VwcG9ydGVkIo4BChBCYXJlTWV0YWxDUFVTcGVjEhYKBWNvcmVzGAEgASgFQge6SAQaAiAAEjAKDGFyY2hpdGVjdHVyZRgCIAEoCUIaukgXchVSBWFtZDY0UgVhcm02NFIFczM5MHgSDQoFbW9kZWwYAyABKAkSIQoQdGhyZWFkc19wZXJfY29yZRgEIAEoBUIHukgEGgIgACI+ChNCYXJlTWV0YWxNZW1vcnlTcGVjEhkKCHRvdGFsX2diGAEgASgDQge6SAQiAiAAEgwKBHR5cGUYAiABKAkiZAoRQmFyZU1ldGFsRGlza1NwZWMSFQoEdHlwZRgBIAEoCUIHukgEcgIQARIcCgtjYXBhY2l0eV9nYhgCIAEoA0IHukgEIgIgABIaCglpbnRlcmZhY2UYAyABKAlCB7pIBHICEAEimAEKGEJhcmVNZXRhbEFjY2VsZXJhdG9yU3BlYxIVCgR0eXBlGAEgASgJQge6SARyAhABEhYKBW1vZGVsGAIgASgJQge6SARyAhABEhMKBnZlbmRvchgDIAEoCUgAiAEBEh8KCW1lbW9yeV9nYhgEIAEoBUIHukgEGgIgAEgBiAEBQgkKB192ZW5kb3JCDAoKX21lbW9yeV9nYiJbCh5CYXJlTWV0YWxJbnN0YW5jZVR5cGVSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCSJ3ChhCYXJlTWV0YWxOZXR3b3JrUG9ydFNwZWMSFQoEbmFtZRgBIAEoCUIHukgEcgIQARIVCgRyb2xlGAIgASgJQge6SARyAhABEhUKBHR5cGUYAyABKAlCB7pIBHICEAESFgoFc3BlZWQYBCABKAlCB7pIBHICEAFCFIq1GBASDm9zYWMucHVibGljLnYxYgZwcm90bzM", [file_buf_validate_validate, file_cleanapi_cleanapi, file_google_api_field_behavior, file_osac_private_v1_metadata_type, file_osac_private_v1_quota_type]);
 
 /**
  * Describes a pre-configured bare metal hardware type that can be referenced by name when provisioning
@@ -74,7 +76,7 @@ export const BareMetalInstanceTypeSchema: GenMessage<BareMetalInstanceType> = /*
   messageDesc(file_osac_private_v1_baremetal_instance_type_type, 0);
 
 /**
- * Defines the hardware specifications for a BareMetalInstanceType.
+ * Defines the hardware specifications and description for a BareMetalInstanceType.
  *
  * @generated from message osac.private.v1.BareMetalInstanceTypeSpec
  */
@@ -100,6 +102,13 @@ export type BareMetalInstanceTypeSpec = Message<"osac.private.v1.BareMetalInstan
    * @generated from field: osac.private.v1.BareMetalLabelSelector host_label_selector = 3;
    */
   hostLabelSelector?: BareMetalLabelSelector | undefined;
+
+  /**
+   * Backend fabric bindings for hosts selected by this instance type.
+   *
+   * @generated from field: osac.private.v1.BareMetalFabricBindings fabric_bindings = 4;
+   */
+  fabricBindings?: BareMetalFabricBindings | undefined;
 };
 
 /**
@@ -108,6 +117,30 @@ export type BareMetalInstanceTypeSpec = Message<"osac.private.v1.BareMetalInstan
  */
 export const BareMetalInstanceTypeSpecSchema: GenMessage<BareMetalInstanceTypeSpec> = /*@__PURE__*/
   messageDesc(file_osac_private_v1_baremetal_instance_type_type, 1);
+
+/**
+ * Fabric-manager profile references for a bare metal instance type.
+ *
+ * @generated from message osac.private.v1.BareMetalFabricBindings
+ */
+export type BareMetalFabricBindings = Message<"osac.private.v1.BareMetalFabricBindings"> & {
+  /**
+   * Opaque Ethernet east-west profile references keyed by fabric-manager name.
+   * For Netris, the value is a Server Cluster Template ID. The matching
+   * NetworkClass selects the fabric manager; this hardware profile is
+   * independent of NetworkClass.
+   *
+   * @generated from field: map<string, string> ethernet_ew = 1;
+   */
+  ethernetEw: { [key: string]: string };
+};
+
+/**
+ * Describes the message osac.private.v1.BareMetalFabricBindings.
+ * Use `create(BareMetalFabricBindingsSchema)` to create a new message.
+ */
+export const BareMetalFabricBindingsSchema: GenMessage<BareMetalFabricBindings> = /*@__PURE__*/
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 2);
 
 /**
  * Contains the system-provided status of a BareMetalInstanceType.
@@ -122,7 +155,7 @@ export type BareMetalInstanceTypeStatus = Message<"osac.private.v1.BareMetalInst
  * Use `create(BareMetalInstanceTypeStatusSchema)` to create a new message.
  */
 export const BareMetalInstanceTypeStatusSchema: GenMessage<BareMetalInstanceTypeStatus> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 2);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 3);
 
 /**
  * Kubernetes-style label selector for matching inventory hosts.
@@ -144,7 +177,7 @@ export type BareMetalLabelSelector = Message<"osac.private.v1.BareMetalLabelSele
  * Use `create(BareMetalLabelSelectorSchema)` to create a new message.
  */
 export const BareMetalLabelSelectorSchema: GenMessage<BareMetalLabelSelector> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 3);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 4);
 
 /**
  * Describes the hardware specifications of a bare metal instance type.
@@ -193,6 +226,13 @@ export type BareMetalHardwareSpec = Message<"osac.private.v1.BareMetalHardwareSp
    * @generated from field: map<string, string> capabilities = 6;
    */
   capabilities: { [key: string]: string };
+
+  /**
+   * UEFI Secure Boot support declaration. Absence means unsupported.
+   *
+   * @generated from field: optional bool uefi_secure_boot_supported = 7;
+   */
+  uefiSecureBootSupported?: boolean | undefined;
 };
 
 /**
@@ -200,7 +240,7 @@ export type BareMetalHardwareSpec = Message<"osac.private.v1.BareMetalHardwareSp
  * Use `create(BareMetalHardwareSpecSchema)` to create a new message.
  */
 export const BareMetalHardwareSpecSchema: GenMessage<BareMetalHardwareSpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 4);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 5);
 
 /**
  * Describes the CPU specifications of a bare metal instance type.
@@ -216,7 +256,7 @@ export type BareMetalCPUSpec = Message<"osac.private.v1.BareMetalCPUSpec"> & {
   cores: number;
 
   /**
-   * CPU architecture (e.g. x86_64, aarch64).
+   * CPU architecture. Accepted values are exactly amd64, arm64, and s390x.
    *
    * @generated from field: string architecture = 2;
    */
@@ -242,7 +282,7 @@ export type BareMetalCPUSpec = Message<"osac.private.v1.BareMetalCPUSpec"> & {
  * Use `create(BareMetalCPUSpecSchema)` to create a new message.
  */
 export const BareMetalCPUSpecSchema: GenMessage<BareMetalCPUSpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 5);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 6);
 
 /**
  * Describes the memory specifications of a bare metal instance type.
@@ -270,7 +310,7 @@ export type BareMetalMemorySpec = Message<"osac.private.v1.BareMetalMemorySpec">
  * Use `create(BareMetalMemorySpecSchema)` to create a new message.
  */
 export const BareMetalMemorySpecSchema: GenMessage<BareMetalMemorySpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 6);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 7);
 
 /**
  * Describes an individual disk in a bare metal instance type.
@@ -305,7 +345,7 @@ export type BareMetalDiskSpec = Message<"osac.private.v1.BareMetalDiskSpec"> & {
  * Use `create(BareMetalDiskSpecSchema)` to create a new message.
  */
 export const BareMetalDiskSpecSchema: GenMessage<BareMetalDiskSpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 7);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 8);
 
 /**
  * Describes an accelerator device in a bare metal instance type.
@@ -347,14 +387,17 @@ export type BareMetalAcceleratorSpec = Message<"osac.private.v1.BareMetalAcceler
  * Use `create(BareMetalAcceleratorSpecSchema)` to create a new message.
  */
 export const BareMetalAcceleratorSpecSchema: GenMessage<BareMetalAcceleratorSpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 8);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 9);
 
 /**
- * Local reference to a BareMetalInstanceType resource.
+ * Reference to a BareMetalInstanceType resource.
  *
- * @generated from message osac.private.v1.BareMetalInstanceTypeLocalReference
+ * BareMetalInstanceType is platform-scoped and always lives in the shared tenant, so callers
+ * must select the shared tenant and must not set project; the server rejects any other combination.
+ *
+ * @generated from message osac.private.v1.BareMetalInstanceTypeReference
  */
-export type BareMetalInstanceTypeLocalReference = Message<"osac.private.v1.BareMetalInstanceTypeLocalReference"> & {
+export type BareMetalInstanceTypeReference = Message<"osac.private.v1.BareMetalInstanceTypeReference"> & {
   /**
    * @generated from field: string id = 1;
    */
@@ -364,14 +407,26 @@ export type BareMetalInstanceTypeLocalReference = Message<"osac.private.v1.BareM
    * @generated from field: string name = 2;
    */
   name: string;
+
+  /**
+   * @generated from field: string project = 3;
+   */
+  project: string;
+
+  /**
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
+   */
+  tenant: string;
 };
 
 /**
- * Describes the message osac.private.v1.BareMetalInstanceTypeLocalReference.
- * Use `create(BareMetalInstanceTypeLocalReferenceSchema)` to create a new message.
+ * Describes the message osac.private.v1.BareMetalInstanceTypeReference.
+ * Use `create(BareMetalInstanceTypeReferenceSchema)` to create a new message.
  */
-export const BareMetalInstanceTypeLocalReferenceSchema: GenMessage<BareMetalInstanceTypeLocalReference> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 9);
+export const BareMetalInstanceTypeReferenceSchema: GenMessage<BareMetalInstanceTypeReference> = /*@__PURE__*/
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 10);
 
 /**
  * Describes a network port in a bare metal instance type.
@@ -417,5 +472,5 @@ export type BareMetalNetworkPortSpec = Message<"osac.private.v1.BareMetalNetwork
  * Use `create(BareMetalNetworkPortSpecSchema)` to create a new message.
  */
 export const BareMetalNetworkPortSpecSchema: GenMessage<BareMetalNetworkPortSpec> = /*@__PURE__*/
-  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 10);
+  messageDesc(file_osac_private_v1_baremetal_instance_type_type, 11);
 

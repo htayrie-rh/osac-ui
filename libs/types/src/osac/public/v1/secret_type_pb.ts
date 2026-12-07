@@ -15,9 +15,10 @@
 // @generated from file osac/public/v1/secret_type.proto (package osac.public.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
+import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_public_v1_metadata_type } from "./metadata_type_pb";
 import type { Message } from "@bufbuild/protobuf";
@@ -26,13 +27,13 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/public/v1/secret_type.proto.
  */
 export const file_osac_public_v1_secret_type: GenFile = /*@__PURE__*/
-  fileDesc("CiBvc2FjL3B1YmxpYy92MS9zZWNyZXRfdHlwZS5wcm90bxIOb3NhYy5wdWJsaWMudjEiqwEKBlNlY3JldBIKCgJpZBgBIAEoCRIqCghtZXRhZGF0YRgCIAEoCzIYLm9zYWMucHVibGljLnYxLk1ldGFkYXRhEjwKBGRhdGEYAyADKAsyIC5vc2FjLnB1YmxpYy52MS5TZWNyZXQuRGF0YUVudHJ5Qgy6SAmaAQYiBHICEAEaKwoJRGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoDDoCOAEiMAoUU2VjcmV0TG9jYWxSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCWIGcHJvdG8z", [file_buf_validate_validate, file_osac_public_v1_metadata_type]);
+  fileDesc("CiBvc2FjL3B1YmxpYy92MS9zZWNyZXRfdHlwZS5wcm90bxIOb3NhYy5wdWJsaWMudjEi4wEKBlNlY3JldBIKCgJpZBgBIAEoCRIqCghtZXRhZGF0YRgCIAEoCzIYLm9zYWMucHVibGljLnYxLk1ldGFkYXRhEjwKBGRhdGEYAyADKAsyIC5vc2FjLnB1YmxpYy52MS5TZWNyZXQuRGF0YUVudHJ5Qgy6SAmaAQYiBHICEAESNgoEdHlwZRgGIAEoDjIaLm9zYWMucHVibGljLnYxLlNlY3JldFR5cGVCDOJBAQW6SAWCAQIQARorCglEYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgMOgI4ASJMCg9TZWNyZXRSZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnRlbmFudBgEIAEoCSIwChRTZWNyZXRMb2NhbFJlZmVyZW5jZRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJKsICCgpTZWNyZXRUeXBlEhsKF1NFQ1JFVF9UWVBFX1VOU1BFQ0lGSUVEEAASGwoXU0VDUkVUX1RZUEVfUFVMTF9TRUNSRVQQARIaChZTRUNSRVRfVFlQRV9LVUJFQ09ORklHEAISGQoVU0VDUkVUX1RZUEVfVVNFUl9EQVRBEAMSFgoSU0VDUkVUX1RZUEVfT1BBUVVFEAQSFQoRU0VDUkVUX1RZUEVfVkFMVUUQBRIeChpTRUNSRVRfVFlQRV9TU0hfUFVCTElDX0tFWRAGEioKJlNFQ1JFVF9UWVBFX1NFUlZJQ0VfQUNDT1VOVF9DUkVERU5USUFMEAcSIQodU0VDUkVUX1RZUEVfV0lORE9XU19VU0VSX0RBVEEQCBIlCiFTRUNSRVRfVFlQRV9CUkVBS0dMQVNTX0NSRURFTlRJQUwQCWIGcHJvdG8z", [file_buf_validate_validate, file_google_api_field_behavior, file_osac_public_v1_metadata_type]);
 
 /**
- * Represents a secret containing opaque key-value data.
+ * Represents a secret containing typed or opaque key-value data.
  *
  * Secrets store sensitive information such as TLS certificates, pull secrets, and credentials. Each secret holds a map
- * of named binary values. For example, a TLS secret might contain entries named `tls.crt` and `tls.key`.
+ * of named binary values.
  *
  * Secrets are scoped to a tenant and can be referenced by other resources that require sensitive configuration data.
  *
@@ -56,13 +57,21 @@ export type Secret = Message<"osac.public.v1.Secret"> & {
   metadata?: Metadata | undefined;
 
   /**
-   * Opaque key-value data. Each key identifies a named entry (for example, `crt` or `key`) and the
-   * corresponding value is the raw secret material. Populated in Get responses; omitted from List and
-   * mutating responses.
+   * Opaque key-value data. Each key identifies a named entry, and the value is
+   * the raw secret material. Populated in Get responses; omitted from List and
+   * mutating responses. Data is immutable after creation for USER_DATA and
+   * WINDOWS_USER_DATA Secrets.
    *
    * @generated from field: map<string, bytes> data = 3;
    */
   data: { [key: string]: Uint8Array };
+
+  /**
+   * Type of data stored in the secret. Immutable after creation.
+   *
+   * @generated from field: osac.public.v1.SecretType type = 6;
+   */
+  type: SecretType;
 };
 
 /**
@@ -71,6 +80,42 @@ export type Secret = Message<"osac.public.v1.Secret"> & {
  */
 export const SecretSchema: GenMessage<Secret> = /*@__PURE__*/
   messageDesc(file_osac_public_v1_secret_type, 0);
+
+/**
+ * Reference to a Secret resource.
+ *
+ * @generated from message osac.public.v1.SecretReference
+ */
+export type SecretReference = Message<"osac.public.v1.SecretReference"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string project = 3;
+   */
+  project: string;
+
+  /**
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
+   */
+  tenant: string;
+};
+
+/**
+ * Describes the message osac.public.v1.SecretReference.
+ * Use `create(SecretReferenceSchema)` to create a new message.
+ */
+export const SecretReferenceSchema: GenMessage<SecretReference> = /*@__PURE__*/
+  messageDesc(file_osac_public_v1_secret_type, 1);
 
 /**
  * Local reference to a Secret resource.
@@ -94,5 +139,94 @@ export type SecretLocalReference = Message<"osac.public.v1.SecretLocalReference"
  * Use `create(SecretLocalReferenceSchema)` to create a new message.
  */
 export const SecretLocalReferenceSchema: GenMessage<SecretLocalReference> = /*@__PURE__*/
-  messageDesc(file_osac_public_v1_secret_type, 1);
+  messageDesc(file_osac_public_v1_secret_type, 2);
+
+/**
+ * The type of data stored in a secret.
+ *
+ * @generated from enum osac.public.v1.SecretType
+ */
+export enum SecretType {
+  /**
+   * The secret type is not specified. The service treats an unspecified type as opaque when creating a secret.
+   *
+   * @generated from enum value: SECRET_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * A Kubernetes-compatible container registry pull secret. Requires a `.dockerconfigjson` data key.
+   *
+   * @generated from enum value: SECRET_TYPE_PULL_SECRET = 1;
+   */
+  PULL_SECRET = 1,
+
+  /**
+   * A Kubernetes client configuration. Requires a `kubeconfig` data key.
+   *
+   * @generated from enum value: SECRET_TYPE_KUBECONFIG = 2;
+   */
+  KUBECONFIG = 2,
+
+  /**
+   * Instance user data, typically Linux cloud-init or a shell script. Requires
+   * a nonempty `userdata` data key; its format is not checked at Secret
+   * creation. Data is immutable after creation.
+   *
+   * @generated from enum value: SECRET_TYPE_USER_DATA = 3;
+   */
+  USER_DATA = 3,
+
+  /**
+   * An opaque secret with no required data keys.
+   *
+   * @generated from enum value: SECRET_TYPE_OPAQUE = 4;
+   */
+  OPAQUE = 4,
+
+  /**
+   * Represents a single value of any kind. Requires a `value` data key.
+   *
+   * @generated from enum value: SECRET_TYPE_VALUE = 5;
+   */
+  VALUE = 5,
+
+  /**
+   * An OpenSSH public key. Requires a `public_key` data key.
+   *
+   * @generated from enum value: SECRET_TYPE_SSH_PUBLIC_KEY = 6;
+   */
+  SSH_PUBLIC_KEY = 6,
+
+  /**
+   * A managed service-account client credential. Tenant administrators may retrieve its data; platform
+   * administrators and controllers may retrieve or mutate its data.
+   *
+   * @generated from enum value: SECRET_TYPE_SERVICE_ACCOUNT_CREDENTIAL = 7;
+   */
+  SERVICE_ACCOUNT_CREDENTIAL = 7,
+
+  /**
+   * Windows first-boot answer-file XML. Requires a nonempty `userdata` data
+   * key containing well-formed UTF-8 XML, at most 65,536 bytes.
+   * Data and type are immutable after creation.
+   *
+   * @generated from enum value: SECRET_TYPE_WINDOWS_USER_DATA = 8;
+   */
+  WINDOWS_USER_DATA = 8,
+
+  /**
+   * A breakglass credential. Tenant administrators may retrieve its data; platform
+   * administrators may retrieve or mutate its data.
+   *
+   * @generated from enum value: SECRET_TYPE_BREAKGLASS_CREDENTIAL = 9;
+   */
+  BREAKGLASS_CREDENTIAL = 9,
+}
+
+/**
+ * Describes the enum osac.public.v1.SecretType.
+ */
+export const SecretTypeSchema: GenEnum<SecretType> = /*@__PURE__*/
+  enumDesc(file_osac_public_v1_secret_type, 0);
 

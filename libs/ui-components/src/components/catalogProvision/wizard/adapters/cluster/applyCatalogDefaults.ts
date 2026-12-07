@@ -20,6 +20,14 @@ const versionDefaultToName = (defaultValue: unknown): string | undefined => {
   return undefined;
 };
 
+const versionDefaultToTenant = (defaultValue: unknown): string | undefined => {
+  if (defaultValue && typeof defaultValue === 'object' && !Array.isArray(defaultValue)) {
+    const tenant = (defaultValue as { tenant?: unknown }).tenant;
+    return typeof tenant === 'string' ? tenant : undefined;
+  }
+  return undefined;
+};
+
 export const applyClusterCatalogConfigurationDefaults = (
   catalogItem: ClusterCatalogItem,
   helpers: FormikHelpers<ClusterWizardValues>,
@@ -35,5 +43,9 @@ export const applyClusterCatalogConfigurationDefaults = (
     versionDefaultToName(versionOverlay.defaultValue) ?? overlayDefaultToFormValue(versionOverlay);
   if (value !== undefined) {
     void helpers.setFieldValue('spec.versionName', value);
+    void helpers.setFieldValue(
+      'spec.versionTenant',
+      versionDefaultToTenant(versionOverlay.defaultValue) ?? '',
+    );
   }
 };

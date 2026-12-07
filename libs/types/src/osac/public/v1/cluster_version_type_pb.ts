@@ -21,6 +21,8 @@ import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
 import type { Timestamp } from "../../../google/protobuf/timestamp_pb";
 import { file_google_protobuf_timestamp } from "../../../google/protobuf/timestamp_pb";
+import type { DiskImageReference } from "./disk_image_type_pb";
+import { file_osac_public_v1_disk_image_type } from "./disk_image_type_pb";
 import type { Metadata } from "./metadata_type_pb";
 import { file_osac_public_v1_metadata_type } from "./metadata_type_pb";
 import type { Message } from "@bufbuild/protobuf";
@@ -29,7 +31,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file osac/public/v1/cluster_version_type.proto.
  */
 export const file_osac_public_v1_cluster_version_type: GenFile = /*@__PURE__*/
-  fileDesc("Cilvc2FjL3B1YmxpYy92MS9jbHVzdGVyX3ZlcnNpb25fdHlwZS5wcm90bxIOb3NhYy5wdWJsaWMudjEinAEKGUNsdXN0ZXJWZXJzaW9uRGVwcmVjYXRpb24SPgoVZGVwcmVjYXRpb25fdGltZXN0YW1wGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDEj8KFm9ic29sZXNjZW5jZV90aW1lc3RhbXAYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQMisAEKDkNsdXN0ZXJWZXJzaW9uEgoKAmlkGAEgASgJEioKCG1ldGFkYXRhGAIgASgLMhgub3NhYy5wdWJsaWMudjEuTWV0YWRhdGESMAoEc3BlYxgDIAEoCzIiLm9zYWMucHVibGljLnYxLkNsdXN0ZXJWZXJzaW9uU3BlYxI0CgZzdGF0dXMYBCABKAsyJC5vc2FjLnB1YmxpYy52MS5DbHVzdGVyVmVyc2lvblN0YXR1cyKJAgoSQ2x1c3RlclZlcnNpb25TcGVjEhkKB2VuYWJsZWQYAiABKAhCA+BBAUgAiAEBEhwKCmlzX2RlZmF1bHQYAyABKAhCA+BBAUgBiAEBEjcKBXN0YXRlGAQgASgOMiMub3NhYy5wdWJsaWMudjEuQ2x1c3RlclZlcnNpb25TdGF0ZUID4EEBEkMKC2RlcHJlY2F0aW9uGAUgASgLMikub3NhYy5wdWJsaWMudjEuQ2x1c3RlclZlcnNpb25EZXByZWNhdGlvbkID4EEBEiEKB3ZlcnNpb24YBiABKAlCEOBBAuBBBbpIB3IFEAEYgAJCCgoIX2VuYWJsZWRCDQoLX2lzX2RlZmF1bHQiFgoUQ2x1c3RlclZlcnNpb25TdGF0dXMiVAoXQ2x1c3RlclZlcnNpb25SZWZlcmVuY2USCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdwcm9qZWN0GAMgASgJEg4KBnNoYXJlZBgEIAEoCCqoAQoTQ2x1c3RlclZlcnNpb25TdGF0ZRIlCiFDTFVTVEVSX1ZFUlNJT05fU1RBVEVfVU5TUEVDSUZJRUQQABIgChxDTFVTVEVSX1ZFUlNJT05fU1RBVEVfQUNUSVZFEAESJAogQ0xVU1RFUl9WRVJTSU9OX1NUQVRFX0RFUFJFQ0FURUQQAhIiCh5DTFVTVEVSX1ZFUlNJT05fU1RBVEVfT0JTT0xFVEUQA2IGcHJvdG8z", [file_buf_validate_validate, file_google_api_field_behavior, file_google_protobuf_timestamp, file_osac_public_v1_metadata_type]);
+  fileDesc("Cilvc2FjL3B1YmxpYy92MS9jbHVzdGVyX3ZlcnNpb25fdHlwZS5wcm90bxIOb3NhYy5wdWJsaWMudjEingEKGUNsdXN0ZXJWZXJzaW9uRGVwcmVjYXRpb24SPwoVZGVwcmVjYXRpb25fdGltZXN0YW1wGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIE4kEBAxJAChZvYnNvbGVzY2VuY2VfdGltZXN0YW1wGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIE4kEBAyK2AQoOQ2x1c3RlclZlcnNpb24SCgoCaWQYASABKAkSKgoIbWV0YWRhdGEYAiABKAsyGC5vc2FjLnB1YmxpYy52MS5NZXRhZGF0YRIwCgRzcGVjGAMgASgLMiIub3NhYy5wdWJsaWMudjEuQ2x1c3RlclZlcnNpb25TcGVjEjoKBnN0YXR1cxgEIAEoCzIkLm9zYWMucHVibGljLnYxLkNsdXN0ZXJWZXJzaW9uU3RhdHVzQgTiQQEDIsQCChJDbHVzdGVyVmVyc2lvblNwZWMSGgoHZW5hYmxlZBgCIAEoCEIE4kEBAUgAiAEBEh0KCmlzX2RlZmF1bHQYAyABKAhCBOJBAQFIAYgBARI4CgVzdGF0ZRgEIAEoDjIjLm9zYWMucHVibGljLnYxLkNsdXN0ZXJWZXJzaW9uU3RhdGVCBOJBAQESRAoLZGVwcmVjYXRpb24YBSABKAsyKS5vc2FjLnB1YmxpYy52MS5DbHVzdGVyVmVyc2lvbkRlcHJlY2F0aW9uQgTiQQEBEiAKB3ZlcnNpb24YBiABKAlCD+JBAgIFukgHcgUQARiAAhI2CgpkaXNrX2ltYWdlGAcgASgLMiIub3NhYy5wdWJsaWMudjEuRGlza0ltYWdlUmVmZXJlbmNlQgoKCF9lbmFibGVkQg0KC19pc19kZWZhdWx0IhYKFENsdXN0ZXJWZXJzaW9uU3RhdHVzIlQKF0NsdXN0ZXJWZXJzaW9uUmVmZXJlbmNlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHcHJvamVjdBgDIAEoCRIOCgZ0ZW5hbnQYBCABKAkqqAEKE0NsdXN0ZXJWZXJzaW9uU3RhdGUSJQohQ0xVU1RFUl9WRVJTSU9OX1NUQVRFX1VOU1BFQ0lGSUVEEAASIAocQ0xVU1RFUl9WRVJTSU9OX1NUQVRFX0FDVElWRRABEiQKIENMVVNURVJfVkVSU0lPTl9TVEFURV9ERVBSRUNBVEVEEAISIgoeQ0xVU1RFUl9WRVJTSU9OX1NUQVRFX09CU09MRVRFEANiBnByb3RvMw", [file_buf_validate_validate, file_google_api_field_behavior, file_google_protobuf_timestamp, file_osac_public_v1_disk_image_type, file_osac_public_v1_metadata_type]);
 
 /**
  * Contains deprecation details for a cluster version.
@@ -175,6 +177,14 @@ export type ClusterVersionSpec = Message<"osac.public.v1.ClusterVersionSpec"> & 
    * @generated from field: string version = 6;
    */
   version: string;
+
+  /**
+   * Reference to a DiskImage resource used to boot bare-metal workers of clusters on this
+   * version. The server validates existence, lifecycle, and tenant visibility.
+   *
+   * @generated from field: osac.public.v1.DiskImageReference disk_image = 7;
+   */
+  diskImage?: DiskImageReference | undefined;
 };
 
 /**
@@ -223,9 +233,11 @@ export type ClusterVersionReference = Message<"osac.public.v1.ClusterVersionRefe
   project: string;
 
   /**
-   * @generated from field: bool shared = 4;
+   * Tenant where the referenced object lives. If omitted, the owner tenant is used.
+   *
+   * @generated from field: string tenant = 4;
    */
-  shared: boolean;
+  tenant: string;
 };
 
 /**
