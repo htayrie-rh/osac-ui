@@ -31,7 +31,10 @@ const getAdminNav = (t: TFunction): NavRow[] => [
     kind: 'section',
     id: 'nav-administration',
     label: t('Administration'),
-    children: [{ kind: 'link', id: 'tenant', label: t('Tenants'), path: '/admin/tenants' }],
+    children: [
+      { kind: 'link', id: 'tenant', label: t('Tenants'), path: '/admin/tenants' },
+      { kind: 'link', id: 'secrets', label: t('Secrets'), path: '/admin/secrets' },
+    ],
   },
   {
     kind: 'section',
@@ -71,7 +74,6 @@ const getAdminNav = (t: TFunction): NavRow[] => [
     ],
   },
   getNetworkNav(t),
-  getSecretsNav(t),
 ];
 
 const getTenantAdminNav = (t: TFunction): NavRow[] => [

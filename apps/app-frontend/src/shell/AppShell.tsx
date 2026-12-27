@@ -25,6 +25,7 @@ import { VmRoutes } from '@osac/ui-components/pages/tenant/VmRoutes';
 import { BareMetalInstanceTypeRoutes } from './BareMetalInstanceTypeRoutes';
 import { DiskImageRoutes } from './DiskImageRoutes';
 import { InstanceTypeRoutes } from './InstanceTypeRoutes';
+import { SecretAdminRoutes } from './SecretAdminRoutes';
 import { ShellMasthead } from './ShellMasthead';
 import { defaultRouteForRole } from './shellRoutes';
 import { ShellSidebar } from './ShellSidebar';
@@ -85,6 +86,14 @@ export const AppShell = ({ logout }: { logout: () => Promise<void> }) => {
           element={
             <ShellRoute>
               <ProjectMembershipRoutes />
+            </ShellRoute>
+          }
+        />
+        <Route
+          path="/admin/secrets/*"
+          element={
+            <ShellRoute>
+              <SecretAdminRoutes />
             </ShellRoute>
           }
         />

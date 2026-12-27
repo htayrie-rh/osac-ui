@@ -53,6 +53,27 @@ describe('AppShell', () => {
     });
   });
 
+  it('renders the provider admin Secret console on its separate route', async () => {
+    renderAppShell('/admin/secrets', 'admin');
+
+    expect(await screen.findByText('Select a tenant', { selector: 'p' })).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        'Store credentials for use at launch. Encrypted at rest in the platform vault.',
+      ),
+    ).not.toBeInTheDocument();
+  });
+
+  it('keeps tenant Secret navigation on the public Secret pages', async () => {
+    renderAppShell('/secrets', 'tenant-admin');
+
+    expect(
+      await screen.findByText(
+        'Store credentials for use at launch. Encrypted at rest in the platform vault.',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('does not render VM routes for admin — falls through to default', () => {
     renderAppShell('/vms', 'admin');
 
