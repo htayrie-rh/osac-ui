@@ -1,11 +1,21 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Alert, AlertActionLink, Button, Flex, Modal } from '@patternfly/react-core';
+import {
+  Alert,
+  AlertActionLink,
+  Button,
+  Flex,
+  FlexItem,
+  Modal,
+  Stack,
+  StackItem,
+} from '@patternfly/react-core';
 import DownloadIcon from '@patternfly/react-icons/dist/esm/icons/download-icon';
 import DumpsterIcon from '@patternfly/react-icons/dist/esm/icons/dumpster-icon';
 import KeyIcon from '@patternfly/react-icons/dist/esm/icons/key-icon';
 
 import { type Cluster, ClusterState } from '@osac/types';
+import SecretReferenceStatus from '@osac/ui-components/components/Secret/SecretReferenceStatus';
 import { getErrorMessage } from '@osac/ui-components/utils/error';
 
 import ClusterPasswordModal from './ClusterPasswordModal';
@@ -27,8 +37,10 @@ const ClusterDetailsActionButtons = ({ cluster }: ClusterDetailsActionButtonsPro
   const isReady = cluster.status?.state === ClusterState.READY;
   const canDelete = cluster.status?.state !== ClusterState.DELETING;
   const clusterName = cluster.metadata?.name ?? cluster.id;
-  const kubeconfigSecretId = cluster.status?.kubeconfigSecret?.id ?? '';
-  const passwordSecretId = cluster.status?.passwordSecret?.id ?? '';
+  const kubeconfigReference = cluster.status?.kubeconfigSecret;
+  const passwordReference = cluster.status?.passwordSecret;
+  const kubeconfigSecretId = kubeconfigReference?.id ?? '';
+  const passwordSecretId = passwordReference?.id ?? '';
 
   return (
     <>
@@ -71,23 +83,41 @@ const ClusterDetailsActionButtons = ({ cluster }: ClusterDetailsActionButtonsPro
         spaceItems={{ default: 'spaceItemsSm' }}
         flexWrap={{ default: 'wrap' }}
       >
-        <Button
-          variant="secondary"
-          icon={<DownloadIcon />}
-          isDisabled={!isReady || !kubeconfigSecretId || isPending}
-          isLoading={isPending}
-          onClick={() => void download(kubeconfigSecretId, clusterName)}
-        >
-          {t('Download kubeconfig')}
-        </Button>
-        <Button
-          variant="secondary"
-          icon={<KeyIcon />}
-          isDisabled={!isReady || !passwordSecretId}
-          onClick={() => setPasswordOpen(true)}
-        >
-          {t('View password')}
-        </Button>
+        <FlexItem>
+          <Stack hasGutter={false}>
+            <StackItem>
+              <Button
+                variant="secondary"
+                icon={<DownloadIcon />}
+                isDisabled={!isReady || !kubeconfigSecretId || isPending}
+                isLoading={isPending}
+                onClick={() => void download(kubeconfigSecretId, clusterName)}
+              >
+                {t('Download kubeconfig')}
+              </Button>
+            </StackItem>
+            <StackItem>
+              <SecretReferenceStatus reference={kubeconfigReference} />
+            </StackItem>
+          </Stack>
+        </FlexItem>
+        <FlexItem>
+          <Stack hasGutter={false}>
+            <StackItem>
+              <Button
+                variant="secondary"
+                icon={<KeyIcon />}
+                isDisabled={!isReady || !passwordSecretId}
+                onClick={() => setPasswordOpen(true)}
+              >
+                {t('View password')}
+              </Button>
+            </StackItem>
+            <StackItem>
+              <SecretReferenceStatus reference={passwordReference} />
+            </StackItem>
+          </Stack>
+        </FlexItem>
         <Button
           variant="danger"
           icon={<DumpsterIcon />}

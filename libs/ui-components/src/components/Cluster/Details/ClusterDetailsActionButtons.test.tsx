@@ -1,4 +1,4 @@
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { create } from '@bufbuild/protobuf';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -7,12 +7,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   Cluster,
   ClusterCatalogItemReferenceSchema,
+  ClusterSchema,
   ClusterState,
   ClusterTemplateReferenceSchema,
+  SecretLocalReferenceSchema,
 } from '@osac/types';
 
+import { ClusterDetailsPage } from '../ClusterDetailsPage';
 import ClusterDetailsActionButtons from './ClusterDetailsActionButtons';
 import * as clusterApi from '../../../api/v1/cluster';
+import { renderWithProviders } from '../../../test-utils/TestProviders';
 
 vi.mock('../../../api/v1/cluster', async (importOriginal) => {
   const actual = await importOriginal<typeof clusterApi>();
@@ -23,7 +27,7 @@ vi.mock('../../../api/v1/cluster', async (importOriginal) => {
   };
 });
 
-const mockCluster = (state: ClusterState): Cluster => ({
+const mockCluster = (state: ClusterState, redactedSecrets = false): Cluster => ({
   $typeName: 'osac.public.v1.Cluster',
   id: 'cluster-123',
   metadata: {
@@ -47,16 +51,20 @@ const mockCluster = (state: ClusterState): Cluster => ({
     nodeSets: {},
     apiEndpoint: '',
     ingressEndpoint: '',
-    kubeconfigSecret: {
-      $typeName: 'osac.public.v1.SecretLocalReference',
-      id: 'kubeconfig-secret-123',
-      name: 'my-cluster-kubeconfig',
-    },
-    passwordSecret: {
-      $typeName: 'osac.public.v1.SecretLocalReference',
-      id: 'password-secret-123',
-      name: 'my-cluster-password',
-    },
+    kubeconfigSecret: redactedSecrets
+      ? create(SecretLocalReferenceSchema)
+      : {
+          $typeName: 'osac.public.v1.SecretLocalReference',
+          id: 'kubeconfig-secret-123',
+          name: 'my-cluster-kubeconfig',
+        },
+    passwordSecret: redactedSecrets
+      ? create(SecretLocalReferenceSchema)
+      : {
+          $typeName: 'osac.public.v1.SecretLocalReference',
+          id: 'password-secret-123',
+          name: 'my-cluster-password',
+        },
   },
   spec: {
     $typeName: 'osac.public.v1.ClusterSpec',
@@ -66,6 +74,12 @@ const mockCluster = (state: ClusterState): Cluster => ({
     catalogItem: create(ClusterCatalogItemReferenceSchema, { id: '' }),
   },
 });
+
+const ClusterDetailRoutes = () => (
+  <Routes>
+    <Route path="/clusters/:clusterId" element={<ClusterDetailsPage />} />
+  </Routes>
+);
 
 describe('ClusterDetailsActionButtons', () => {
   const download = vi.fn();
@@ -124,6 +138,39 @@ describe('ClusterDetailsActionButtons', () => {
     renderButtons(ClusterState.READY);
 
     expect(screen.getByRole('button', { name: /View password/i })).toBeEnabled();
+  });
+
+  it('shows Configured for present redacted references and keeps actions disabled', () => {
+    render(
+      <MemoryRouter>
+        <ClusterDetailsActionButtons cluster={mockCluster(ClusterState.READY, true)} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByText('Configured')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /Download kubeconfig/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /View password/i })).toBeDisabled();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('shows redacted Secret status on the cluster detail route without exposing references', async () => {
+    const cluster = create(ClusterSchema, mockCluster(ClusterState.READY, true));
+    renderWithProviders(<ClusterDetailRoutes />, {
+      routerEntries: ['/clusters/cluster-123'],
+      apiFixtures: { clusters: [cluster] },
+    });
+
+    expect(await screen.findByRole('heading', { name: 'my-cluster' })).toBeInTheDocument();
+    expect(screen.getAllByText('Configured')).toHaveLength(2);
+    expect(screen.queryByText('kubeconfig-secret-123')).not.toBeInTheDocument();
+    expect(screen.queryByText('password-secret-123')).not.toBeInTheDocument();
+    expect(screen.queryByText('my-cluster-kubeconfig')).not.toBeInTheDocument();
+    expect(screen.queryByText('my-cluster-password')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /secret|kubeconfig|password/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Download kubeconfig/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /View password/i })).toBeDisabled();
   });
 
   it('calls download when download kubeconfig is clicked', async () => {
