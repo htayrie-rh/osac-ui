@@ -86,6 +86,9 @@ export * from './osac/private/v1/roles_service_pb.js'
 export * from './osac/private/v1/role_binding_type_pb.js'
 export * from './osac/private/v1/role_bindings_service_pb.js'
 
+export * from './osac/private/v1/secret_type_pb.js'
+export * from './osac/private/v1/secrets_service_pb.js'
+
 export * from './osac/private/v1/tenant_type_pb.js'
 export * from './osac/private/v1/tenants_service_pb.js'
 

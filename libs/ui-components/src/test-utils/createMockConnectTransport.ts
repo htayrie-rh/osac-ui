@@ -1,4 +1,4 @@
-import type { MessageInitShape } from '@bufbuild/protobuf';
+import { type MessageInitShape, create } from '@bufbuild/protobuf';
 import { Code, ConnectError, type Transport, createRouterTransport } from '@connectrpc/connect';
 
 import type {
@@ -105,6 +105,11 @@ import type {
   InstanceTypesUpdateResponse,
   BareMetalInstanceType as PrivateBareMetalInstanceType,
   InstanceType as PrivateInstanceType,
+  Secret as PrivateSecret,
+  SecretsListRequest as PrivateSecretsListRequest,
+  SecretsListResponse as PrivateSecretsListResponse,
+  SecretsUpdateRequest as PrivateSecretsUpdateRequest,
+  SecretsUpdateResponse as PrivateSecretsUpdateResponse,
   Tenant as PrivateTenant,
   StorageBackend,
   StorageBackendsCreateRequest,
@@ -133,6 +138,9 @@ import {
   ExternalIPPoolsListResponseSchema,
   BareMetalInstanceTypes as PrivateBareMetalInstanceTypes,
   InstanceTypes as PrivateInstanceTypes,
+  MetadataSchema as PrivateMetadataSchema,
+  SecretSchema as PrivateSecretSchema,
+  Secrets as PrivateSecrets,
   Tenants as PrivateTenants,
   StorageBackendState,
   StorageBackends,
@@ -171,6 +179,7 @@ export type MockApiFixtures = {
   roles?: Role[];
   roleBindings?: RoleBinding[];
   secrets?: Secret[];
+  privateSecrets?: PrivateSecret[];
   users?: User[];
   natGateways?: NATGateway[];
   externalIps?: ExternalIP[];
@@ -338,6 +347,12 @@ export type MockTransportOverrides = {
     req: StorageBackendsCreateRequest,
   ) => StorageBackendsCreateResponse | Promise<StorageBackendsCreateResponse>;
   onStorageBackendUpdate?: (req: StorageBackendsUpdateRequest) => StorageBackendsUpdateResponse;
+  onPrivateSecretList?: (
+    req: PrivateSecretsListRequest,
+  ) => PrivateSecretsListResponse | Promise<PrivateSecretsListResponse>;
+  onPrivateSecretUpdate?: (
+    req: PrivateSecretsUpdateRequest,
+  ) => PrivateSecretsUpdateResponse | Promise<PrivateSecretsUpdateResponse>;
   onExternalIPPoolList?: (
     req: ExternalIPPoolsListRequest,
   ) => MessageInitShape<typeof ExternalIPPoolsListResponseSchema>;
@@ -440,6 +455,7 @@ export const createMockConnectTransport = (
   const roles = fixtures.roles ?? [];
   const roleBindingsFixtures = fixtures.roleBindings ?? [];
   const secrets = fixtures.secrets ?? [];
+  const privateSecrets = [...(fixtures.privateSecrets ?? [])];
   const usersFixtures = fixtures.users ?? [];
   const natGateways = [...(fixtures.natGateways ?? [])];
   const externalIps = [...(fixtures.externalIps ?? [])];
@@ -465,6 +481,72 @@ export const createMockConnectTransport = (
         get: (req) => ({
           object: secrets.find((secret) => secret.id === req.id),
         }),
+      });
+
+      router.service(PrivateSecrets, {
+        list: (req) => {
+          if (overrides.onPrivateSecretList) {
+            return overrides.onPrivateSecretList(req);
+          }
+          const items = privateSecrets.map((secret) => ({ ...secret, data: {} }));
+          return { items, size: items.length, total: items.length };
+        },
+        get: (req) => {
+          const object = privateSecrets.find((secret) => secret.id === req.id);
+          if (!object) {
+            throw new ConnectError(`Secret not found in test: ${req.id}`, Code.NotFound);
+          }
+          return { object };
+        },
+        create: (req) => {
+          if (!req.object) {
+            throw new ConnectError('Secret object is required', Code.InvalidArgument);
+          }
+          const object = {
+            ...req.object,
+            id: req.object.id || `new-private-secret-${privateSecrets.length + 1}`,
+          };
+          privateSecrets.push(object);
+          return { object: { ...object, data: {} } };
+        },
+        update: async (req) => {
+          if (overrides.onPrivateSecretUpdate) {
+            return overrides.onPrivateSecretUpdate(req);
+          }
+          if (!req.object) {
+            throw new ConnectError('Secret object is required', Code.InvalidArgument);
+          }
+          const index = privateSecrets.findIndex((secret) => secret.id === req.object?.id);
+          if (index < 0) {
+            throw new ConnectError(`Secret not found in test: ${req.object.id}`, Code.NotFound);
+          }
+          const current = privateSecrets[index];
+          if (req.lock && current.metadata?.version !== req.object.metadata?.version) {
+            throw new ConnectError(
+              'Secret has been modified since it was read',
+              Code.FailedPrecondition,
+            );
+          }
+          const metadata = create(PrivateMetadataSchema, current.metadata ?? {});
+          if (req.updateMask?.paths?.includes('metadata.description')) {
+            metadata.description = req.object.metadata?.description ?? '';
+          }
+          metadata.version = (current.metadata?.version ?? 0) + 1;
+          const object = create(PrivateSecretSchema, {
+            ...current,
+            metadata,
+            data: req.updateMask?.paths?.includes('data') ? req.object.data : current.data,
+          });
+          privateSecrets[index] = object;
+          return { object: { ...object, data: {} } };
+        },
+        delete: (req) => {
+          const index = privateSecrets.findIndex((secret) => secret.id === req.id);
+          if (index >= 0) {
+            privateSecrets.splice(index, 1);
+          }
+          return {};
+        },
       });
 
       router.service(ClusterTemplates, {
