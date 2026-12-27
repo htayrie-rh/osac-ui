@@ -1,11 +1,10 @@
 import type { MessageInitShape } from '@bufbuild/protobuf';
 
 import { SecretSchema } from '@osac/types';
-import type { Secret } from '@osac/types';
 
-import type { SecretDataEntry, SecretValues } from './values';
+import type { SecretDataEntry, SecretValueSource, SecretValues } from './values';
 
-const getEntryBytes = (entry: SecretDataEntry, secretData?: Secret['data']) => {
+const getEntryBytes = (entry: SecretDataEntry, secretData?: SecretValueSource['data']) => {
   if (entry.valueType === 'file') {
     if (!entry.value) {
       throw new Error('Secret file is required');
@@ -28,7 +27,10 @@ const getEntryBytes = (entry: SecretDataEntry, secretData?: Secret['data']) => {
   return new TextEncoder().encode(entry.value);
 };
 
-const buildData = (entries: SecretValues['dataEntries'], secretData?: Secret['data']) => {
+const buildData = (
+  entries: SecretValues['dataEntries'],
+  secretData?: SecretValueSource['data'],
+) => {
   const keys = entries.map(({ key }) => key);
   if (new Set(keys).size !== keys.length) {
     throw new Error('Secret keys must be unique');
@@ -50,7 +52,7 @@ export const buildSecretCreatePayload = (
 
 export const buildSecretUpdatePayload = (
   values: SecretValues,
-  secret: Secret,
+  secret: SecretValueSource,
 ): MessageInitShape<typeof SecretSchema> => ({
   metadata: {
     description: values.metadata.description,

@@ -90,13 +90,13 @@ const SecretAdminScopeSelector = () => {
           <TextInput id="secret-project" value={SECRET_SYSTEM_PROJECT} isDisabled />
         </FormGroup>
       </FlexItem>
-      {error && (
+      {error ? (
         <FlexItem>
           <Alert variant="danger" isInline title={t('Failed to fetch tenants')}>
             {getErrorMessage(error)}
           </Alert>
         </FlexItem>
-      )}
+      ) : null}
     </Flex>
   );
 };

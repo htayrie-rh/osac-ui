@@ -1,6 +1,13 @@
-import { Secret } from '@osac/types';
-
 export const SECRET_FILE_MAX_BYTES = 1024 * 1024;
+
+export interface SecretValueSource {
+  metadata?: {
+    project?: string;
+    name?: string;
+    description?: string;
+  };
+  data: Record<string, Uint8Array>;
+}
 
 export interface SecretValues {
   metadata: {
@@ -27,7 +34,7 @@ export interface SecretFileDataEntry {
 
 export type SecretDataEntryValueType = 'text' | 'file';
 
-const getDataEntries = (data: Secret['data']): SecretDataEntry[] => {
+const getDataEntries = (data: SecretValueSource['data']): SecretDataEntry[] => {
   const decoder = new TextDecoder('utf-8', { fatal: true });
 
   return Object.entries(data).map(([key, value]) => {
@@ -49,7 +56,7 @@ const getDataEntries = (data: Secret['data']): SecretDataEntry[] => {
   });
 };
 
-export const getSecretValues = (secret?: Secret): SecretValues => {
+export const getSecretValues = (secret?: SecretValueSource): SecretValues => {
   if (secret) {
     return {
       metadata: {

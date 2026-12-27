@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  Button,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
@@ -9,32 +7,26 @@ import {
   Divider,
   Flex,
   FlexItem,
-  FormGroup,
   Grid,
   GridItem,
   PageSection,
   Stack,
   StackItem,
-  TextArea,
-  TextInput,
   Title,
 } from '@patternfly/react-core';
-import DownloadIcon from '@patternfly/react-icons/dist/esm/icons/download-icon';
-import { EyeIcon } from '@patternfly/react-icons/dist/esm/icons/eye-icon';
-import { EyeSlashIcon } from '@patternfly/react-icons/dist/esm/icons/eye-slash-icon';
-import { LockIcon } from '@patternfly/react-icons/dist/esm/icons/lock-icon';
 
 import { Secret, Secrets } from '@osac/types';
 import { useGetResource } from '@osac/ui-components/api/use-resource';
 import { useTranslation } from '@osac/ui-components/hooks/useTranslation';
 
+import SecretDataDisplay from './SecretDataDisplay';
 import SecretDetailsActionButtons from './SecretDetailsActionButtons';
 import { Timestamp } from '../../Primitives/Timestamp';
 import { ResourceDetailHeader } from '../../Resource/ResourceDetailHeader';
 import ResourceDetailsPage from '../../Resource/ResourceDetailsPage';
 import { SubtleContent } from '../../SubtleContent/SubtleContent';
 import { getSecretValues } from '../CreatePage/values';
-import { downloadSecretBytes, getSecretType } from '../utils';
+import { getSecretType } from '../utils';
 
 interface SecretDetailsPageContentProps {
   secret: Secret;
@@ -42,7 +34,6 @@ interface SecretDetailsPageContentProps {
 
 const SecretDetailsPageContent = ({ secret }: SecretDetailsPageContentProps) => {
   const { t } = useTranslation();
-  const [showValues, setShowValues] = useState(false);
   const secretName = secret.metadata?.name || secret.id;
   const dataEntries = getSecretValues(secret).dataEntries;
 
@@ -112,60 +103,8 @@ const SecretDetailsPageContent = ({ secret }: SecretDetailsPageContentProps) => 
           <GridItem md={6}>
             <Stack hasGutter>
               <StackItem>
-                <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
-                  <FlexItem>
-                    <Title headingLevel="h5">{t('Secret data')}</Title>
-                  </FlexItem>
-                  <FlexItem>
-                    <Button
-                      variant="link"
-                      icon={showValues ? <EyeSlashIcon /> : <EyeIcon />}
-                      onClick={() => setShowValues((v) => !v)}
-                    >
-                      {showValues ? t('Hide values') : t('Reveal values')}
-                    </Button>
-                  </FlexItem>
-                </Flex>
-              </StackItem>
-              <StackItem>
-                <Stack hasGutter>
-                  {dataEntries.map((entry) => (
-                    <StackItem key={entry.key}>
-                      <FormGroup label={entry.key} fieldId={`secret-value-${entry.key}`}>
-                        {showValues ? (
-                          entry.valueType === 'text' ? (
-                            <TextArea
-                              id={`secret-value-${entry.key}`}
-                              aria-label={t('Secret value for {{key}}', { key: entry.key })}
-                              value={entry.value}
-                              readOnly
-                              rows={4}
-                            />
-                          ) : (
-                            <Button
-                              variant="link"
-                              icon={<DownloadIcon />}
-                              onClick={() => {
-                                if (entry.value) {
-                                  downloadSecretBytes(entry.value, entry.key);
-                                }
-                              }}
-                            >
-                              {t('Download value')}
-                            </Button>
-                          )
-                        ) : (
-                          <TextInput
-                            value="********"
-                            type="text"
-                            readOnlyVariant="default"
-                            customIcon={<LockIcon />}
-                          />
-                        )}
-                      </FormGroup>
-                    </StackItem>
-                  ))}
-                </Stack>
+                <Title headingLevel="h5">{t('Secret data')}</Title>
+                <SecretDataDisplay entries={dataEntries} />
               </StackItem>
             </Stack>
           </GridItem>
