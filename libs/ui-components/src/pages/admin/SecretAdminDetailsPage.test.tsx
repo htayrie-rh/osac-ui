@@ -35,9 +35,9 @@ const SecretListRoute = () => {
 const AdminRoutes = () => (
   <>
     <Routes>
-      <Route path="/admin/secrets/:id" element={<SecretAdminDetailsPage />} />
-      <Route path="/admin/secrets/:id/edit" element={<p>Edit Secret page</p>} />
-      <Route path="/admin/secrets" element={<SecretListRoute />} />
+      <Route path="/secrets/:id" element={<SecretAdminDetailsPage />} />
+      <Route path="/secrets/:id/edit" element={<p>Edit Secret page</p>} />
+      <Route path="/secrets" element={<SecretListRoute />} />
     </Routes>
     <CurrentLocation />
   </>
@@ -51,7 +51,7 @@ const renderDetails = (path: string, apiFixtures?: MockApiFixtures) =>
 
 describe('SecretAdminDetailsPage', () => {
   it('shows private Secret metadata with values masked and keeps owner on edit', async () => {
-    const { user } = renderDetails('/admin/secrets/secret-a?owner=tenant-a');
+    const { user } = renderDetails('/secrets/secret-a?owner=tenant-a');
 
     expect(
       await screen.findByRole('heading', { name: 'database-credentials' }),
@@ -66,12 +66,12 @@ describe('SecretAdminDetailsPage', () => {
 
     expect(screen.getByText('Edit Secret page')).toBeInTheDocument();
     expect(screen.getByLabelText('Current location')).toHaveTextContent(
-      '/admin/secrets/secret-a/edit?owner=tenant-a',
+      '/secrets/secret-a/edit?owner=tenant-a',
     );
   });
 
   it('returns to the selected tenant list after delete succeeds', async () => {
-    const { user } = renderDetails('/admin/secrets/secret-a?owner=tenant-a');
+    const { user } = renderDetails('/secrets/secret-a?owner=tenant-a');
 
     await screen.findByRole('heading', { name: 'database-credentials' });
     await user.click(screen.getByRole('button', { name: 'Delete' }));
@@ -79,13 +79,11 @@ describe('SecretAdminDetailsPage', () => {
     await user.click(deleteButtons[deleteButtons.length - 1]);
 
     expect(await screen.findByText('Secret list page at ?owner=tenant-a')).toBeInTheDocument();
-    expect(screen.getByLabelText('Current location')).toHaveTextContent(
-      '/admin/secrets?owner=tenant-a',
-    );
+    expect(screen.getByLabelText('Current location')).toHaveTextContent('/secrets?owner=tenant-a');
   });
 
   it('does not show a Secret outside the selected owner scope', async () => {
-    renderDetails('/admin/secrets/secret-a?owner=tenant-a', {
+    renderDetails('/secrets/secret-a?owner=tenant-a', {
       privateSecrets: [makeSecret('tenant-b')],
     });
 
@@ -96,7 +94,7 @@ describe('SecretAdminDetailsPage', () => {
   });
 
   it('asks for an owner before loading a Secret', () => {
-    renderDetails('/admin/secrets/secret-a');
+    renderDetails('/secrets/secret-a');
 
     expect(screen.getByText('Select a tenant to view this Secret.')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'database-credentials' })).not.toBeInTheDocument();

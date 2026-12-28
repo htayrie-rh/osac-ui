@@ -75,21 +75,29 @@ describe('navRowsForRole', () => {
     }
   });
 
-  it('includes Tenants and provider admin Secrets under Administration', () => {
+  it('keeps only Tenants under Administration for admins', () => {
     expect(findSection('admin', 'nav-administration')?.children).toEqual([
       { kind: 'link', id: 'tenant', label: 'Tenants', path: '/admin/tenants' },
-      { kind: 'link', id: 'secrets', label: 'Secrets', path: '/admin/secrets' },
     ]);
   });
 
-  it('keeps tenant Secret navigation on the public route', () => {
+  it('shows one Secrets link at the existing route for every role', () => {
     for (const role of ['tenant-user', 'tenant-admin', 'tenant-idp-manager'] as UserRole[]) {
       const secretsLink = findLink(role, 'secrets');
       expect(secretsLink).toBeDefined();
       expect(secretsLink?.path).toBe('/secrets');
     }
 
-    expect(findLink('admin', 'secrets')).toBeUndefined();
+    expect(findLink('admin', 'secrets')).toEqual({
+      kind: 'link',
+      id: 'secrets',
+      label: 'Secrets',
+      path: '/secrets',
+    });
+    const adminSecretsLinks = navRowsForRole('admin', tIdentity).filter(
+      (row) => isNavLink(row) && row.id === 'secrets',
+    );
+    expect(adminSecretsLinks).toHaveLength(1);
   });
 
   it('Infrastructure section shows up only for admin role and contains storage, instance types, external IP pools, bare metal instance types, and disk images', () => {

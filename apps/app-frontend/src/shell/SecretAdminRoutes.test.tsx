@@ -33,7 +33,7 @@ const AdminRoutes = () => (
   <SessionProvider role="admin" username="provider-admin" tenantId="tenant-a">
     <>
       <Routes>
-        <Route path="/admin/secrets/*" element={<SecretAdminRoutes />} />
+        <Route path="/secrets/*" element={<SecretAdminRoutes />} />
       </Routes>
       <CurrentLocation />
     </>
@@ -48,20 +48,20 @@ const renderRoutes = (initialEntry: string, apiFixtures = {}) =>
 
 describe('SecretAdminRoutes', () => {
   it('renders the list page on the index route', async () => {
-    renderRoutes('/admin/secrets', { tenants: [makeTenant()] });
+    renderRoutes('/secrets', { tenants: [makeTenant()] });
 
     expect(await screen.findByText('Select a tenant', { selector: 'p' })).toBeInTheDocument();
   });
 
   it('renders the create page on the create route', async () => {
-    renderRoutes('/admin/secrets/create?owner=tenant-a', { tenants: [makeTenant()] });
+    renderRoutes('/secrets/create?owner=tenant-a', { tenants: [makeTenant()] });
 
     expect(await screen.findByRole('textbox', { name: 'Name' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Project' })).toHaveValue('system');
   });
 
   it('renders the detail page on the id route', async () => {
-    renderRoutes('/admin/secrets/secret-a?owner=tenant-a', {
+    renderRoutes('/secrets/secret-a?owner=tenant-a', {
       privateSecrets: [makeSecret()],
     });
 
@@ -71,7 +71,7 @@ describe('SecretAdminRoutes', () => {
   });
 
   it('renders the edit page on the id edit route', async () => {
-    renderRoutes('/admin/secrets/secret-a/edit?owner=tenant-a', {
+    renderRoutes('/secrets/secret-a/edit?owner=tenant-a', {
       privateSecrets: [makeSecret()],
     });
 
@@ -79,14 +79,14 @@ describe('SecretAdminRoutes', () => {
   });
 
   it('supports the owner scoped Secret lifecycle through the admin routes', async () => {
-    const { user } = renderRoutes('/admin/secrets', { tenants: [makeTenant()] });
+    const { user } = renderRoutes('/secrets', { tenants: [makeTenant()] });
 
     await user.click(screen.getByRole('button', { name: 'Tenant' }));
     await user.click(screen.getByRole('option', { name: 'Tenant A' }));
     expect(
       await screen.findByText('No secrets yet. Create one to get started.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Project' })).toHaveValue('system');
+    expect(screen.getByRole('button', { name: /system/ })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Create secret' }));
     expect(screen.getByRole('textbox', { name: 'Tenant' })).toHaveValue('tenant-a');
@@ -106,7 +106,7 @@ describe('SecretAdminRoutes', () => {
     expect(screen.getByRole('textbox', { name: 'Secret value for token' })).toHaveValue('********');
     expect(screen.queryByText('secret-token')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Current location')).toHaveTextContent(
-      '/admin/secrets/new-private-secret-1?owner=tenant-a',
+      '/secrets/new-private-secret-1?owner=tenant-a',
     );
 
     await user.click(screen.getByRole('link', { name: 'Secrets' }));

@@ -30,7 +30,11 @@ import { useUpdatePrivateSecret } from '@osac/ui-components/api/v1/private/secre
 import { useTranslation } from '@osac/ui-components/hooks/useTranslation';
 import { getErrorMessage } from '@osac/ui-components/utils/error';
 
-import { SECRET_OWNER_SEARCH_PARAM, SECRET_SYSTEM_PROJECT } from './SecretAdminScopeSelector';
+import {
+  SECRET_OWNER_SEARCH_PARAM,
+  getSecretProject,
+  getSecretScopeQuery,
+} from './SecretAdminScopeSelector';
 import { FieldValidationProvider } from '../../components/Form/FieldValidationContext';
 import LeaveFormConfirmation from '../../components/Form/LeaveFormConfirmation';
 import { ResourceDetailsPageError } from '../../components/Resource/ResourceDetailsPageError';
@@ -49,24 +53,25 @@ import { OSACWizardFooter } from '../../components/Wizard/OSACWizardFooter';
 
 type SecretAdminWizardSteps = 'general' | 'review';
 
-const SECRET_ADMIN_LIST_PATH = '/admin/secrets';
+const SECRET_ADMIN_LIST_PATH = '/secrets';
 
-const getListPath = (ownerId: string) =>
-  `${SECRET_ADMIN_LIST_PATH}?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`;
+const getListPath = (ownerId: string, project: string) =>
+  `${SECRET_ADMIN_LIST_PATH}?${getSecretScopeQuery(ownerId, project)}`;
 
-const getDetailPath = (id: string, ownerId: string) =>
-  `${SECRET_ADMIN_LIST_PATH}/${id}?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`;
+const getDetailPath = (id: string, ownerId: string, project: string) =>
+  `${SECRET_ADMIN_LIST_PATH}/${id}?${getSecretScopeQuery(ownerId, project)}`;
 
-const secretMatchesOwner = (secret: PrivateSecret, ownerId: string) =>
-  secret.metadata?.tenant === ownerId && secret.metadata.project === SECRET_SYSTEM_PROJECT;
+const secretMatchesOwner = (secret: PrivateSecret, ownerId: string, project: string) =>
+  secret.metadata?.tenant === ownerId && secret.metadata.project === project;
 
 interface SecretAdminFormProps {
   ownerId: string;
+  project: string;
   secret?: PrivateSecret;
   refreshSecret: () => Promise<PrivateSecret>;
 }
 
-const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProps) => {
+const SecretAdminForm = ({ ownerId, project, secret, refreshSecret }: SecretAdminFormProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const isEdit = Boolean(secret);
@@ -93,7 +98,7 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
 
   const initialValues = getSecretValues(secret);
   if (!secret) {
-    initialValues.metadata.project = SECRET_SYSTEM_PROJECT;
+    initialValues.metadata.project = project;
   }
 
   const resetBeforeNavigate = async (
@@ -130,7 +135,7 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
           version,
           changes: buildSecretUpdatePayload(values, secret),
         });
-        await resetBeforeNavigate(values, getDetailPath(secret.id, ownerId), resetForm);
+        await resetBeforeNavigate(values, getDetailPath(secret.id, ownerId, project), resetForm);
       } else {
         const payload = buildSecretCreatePayload(values);
         const response = await createAsync({
@@ -139,14 +144,16 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
               name: values.metadata.name,
               description: values.metadata.description,
               tenant: ownerId,
-              project: SECRET_SYSTEM_PROJECT,
+              project,
             },
             data: payload.data,
           }),
         });
         await resetBeforeNavigate(
           values,
-          response.object?.id ? getDetailPath(response.object.id, ownerId) : getListPath(ownerId),
+          response.object?.id
+            ? getDetailPath(response.object.id, ownerId, project)
+            : getListPath(ownerId, project),
           resetForm,
         );
       }
@@ -157,8 +164,8 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
     }
   };
 
-  const listPath = getListPath(ownerId);
-  const detailPath = secret ? getDetailPath(secret.id, ownerId) : listPath;
+  const listPath = getListPath(ownerId, project);
+  const detailPath = secret ? getDetailPath(secret.id, ownerId, project) : listPath;
 
   return (
     <Formik<SecretValues>
@@ -250,7 +257,7 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
                   <SecretGeneralStep
                     isEdit={isEdit}
                     fixedTenant={ownerId}
-                    fixedProject={SECRET_SYSTEM_PROJECT}
+                    fixedProject={project || t('Default')}
                   />
                 )}
               </WizardStep>
@@ -271,13 +278,14 @@ export const SecretAdminCreateWizard = () => {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
   const ownerId = searchParams.get(SECRET_OWNER_SEARCH_PARAM) ?? '';
+  const project = getSecretProject(ownerId, searchParams);
   const { data, isLoading, error, refetch } = useGetResource(
     PrivateSecrets,
     { id: id ?? '' },
     { enabled: Boolean(id && ownerId) },
   );
   const secret = data?.object;
-  const listPath = getListPath(ownerId);
+  const listPath = getListPath(ownerId, project);
 
   if (!ownerId) {
     return (
@@ -317,7 +325,7 @@ export const SecretAdminCreateWizard = () => {
     );
   }
 
-  if (id && (!secret || !secretMatchesOwner(secret, ownerId))) {
+  if (id && (!secret || !secretMatchesOwner(secret, ownerId, project))) {
     return (
       <ResourceDetailsPageError
         parentTo={listPath}
@@ -335,13 +343,20 @@ export const SecretAdminCreateWizard = () => {
     }
 
     const refreshedSecret = result.data?.object;
-    if (!refreshedSecret || !secretMatchesOwner(refreshedSecret, ownerId)) {
+    if (!refreshedSecret || !secretMatchesOwner(refreshedSecret, ownerId, project)) {
       throw new Error(t('The Secret is no longer available in this tenant scope.'));
     }
     return refreshedSecret;
   };
 
-  return <SecretAdminForm ownerId={ownerId} secret={secret} refreshSecret={refreshSecret} />;
+  return (
+    <SecretAdminForm
+      ownerId={ownerId}
+      project={project}
+      secret={secret}
+      refreshSecret={refreshSecret}
+    />
+  );
 };
 
 export default SecretAdminCreateWizard;

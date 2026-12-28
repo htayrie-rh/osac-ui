@@ -22,7 +22,8 @@ import { useTranslation } from '@osac/ui-components/hooks/useTranslation';
 
 import SecretAdminScopeSelector, {
   SECRET_OWNER_SEARCH_PARAM,
-  SECRET_SYSTEM_PROJECT,
+  getSecretProject,
+  getSecretScopeQuery,
 } from './SecretAdminScopeSelector';
 
 export const SecretAdminListPage = () => {
@@ -30,10 +31,11 @@ export const SecretAdminListPage = () => {
   const [search, setSearch] = usePageFilter(SEARCH_PARAM);
   const [searchParams] = useSearchParams();
   const ownerId = searchParams.get(SECRET_OWNER_SEARCH_PARAM) ?? '';
+  const project = getSecretProject(ownerId, searchParams);
   const filter = cel<PrivateSecret>((builder) =>
     builder.and(
       ownerId ? builder.field('metadata.tenant').equals(ownerId) : undefined,
-      builder.field('metadata.project').equals(SECRET_SYSTEM_PROJECT),
+      builder.field('metadata.project').equals(project),
       search ? builder.field('metadata.name').contains(search) : undefined,
     ),
   );
@@ -43,12 +45,11 @@ export const SecretAdminListPage = () => {
     { enabled: Boolean(ownerId) },
   );
   const secrets = ownerId && !isPlaceholderData ? (data?.items ?? []) : [];
-  const createUrl = `/admin/secrets/create?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`;
+  const createUrl = `/secrets/create?${getSecretScopeQuery(ownerId, project)}`;
 
   return (
     <ListPage
       title={t('Secrets')}
-      label={t('Administration')}
       actions={
         ownerId ? <CreateButton to={createUrl}>{t('Create secret')}</CreateButton> : undefined
       }
@@ -58,9 +59,6 @@ export const SecretAdminListPage = () => {
         <ToolbarContent>
           <ToolbarGroup>
             <ToolbarItem>
-              <SecretAdminScopeSelector />
-            </ToolbarItem>
-            <ToolbarItem>
               <SearchInput
                 placeholder={t('Search secrets')}
                 value={search}
@@ -68,6 +66,15 @@ export const SecretAdminListPage = () => {
                 onClear={() => setSearch('')}
                 aria-label={t('Search secrets')}
               />
+            </ToolbarItem>
+          </ToolbarGroup>
+        </ToolbarContent>
+      </Toolbar>
+      <Toolbar>
+        <ToolbarContent>
+          <ToolbarGroup>
+            <ToolbarItem>
+              <SecretAdminScopeSelector />
             </ToolbarItem>
           </ToolbarGroup>
         </ToolbarContent>
@@ -98,11 +105,11 @@ export const SecretAdminListPage = () => {
                   <Td dataLabel={t('Name')}>
                     <ResourceNameField
                       resource={secret}
-                      detailsUrl={`/admin/secrets/${secret.id}?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`}
+                      detailsUrl={`/secrets/${secret.id}?${getSecretScopeQuery(ownerId, project)}`}
                     />
                   </Td>
                   <Td dataLabel={t('Tenant')}>{secret.metadata?.tenant ?? ownerId}</Td>
-                  <Td dataLabel={t('Project')}>{secret.metadata?.project || '—'}</Td>
+                  <Td dataLabel={t('Project')}>{secret.metadata?.project || t('Default')}</Td>
                   <Td dataLabel={t('Description')}>{secret.metadata?.description || '—'}</Td>
                   <Td dataLabel={t('Created')}>
                     <Timestamp value={secret.metadata?.creationTimestamp} />

@@ -35,9 +35,11 @@ export const useAllProjects = (
   params: ListParams = {
     filter: cel<Project>((filter) => filter.field('metadata.tenant').notEquals('shared')),
   },
+  options: { enabled?: boolean } = {},
 ) => {
   const client = useApiFetch(Projects);
   return useApiQuery({
+    ...options,
     queryKey: apiQueryKey('v1/projects', ['all'], params),
     queryFn: async () => {
       const items: Project[] = [];

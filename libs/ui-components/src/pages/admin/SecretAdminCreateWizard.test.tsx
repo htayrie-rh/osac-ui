@@ -59,10 +59,10 @@ const AdminRoutes = ({ includeVersionBump = false }: { includeVersionBump?: bool
   <>
     {includeVersionBump && <VersionBump />}
     <Routes>
-      <Route path="/admin/secrets/create" element={<SecretAdminCreateWizard />} />
-      <Route path="/admin/secrets/:id/edit" element={<SecretAdminCreateWizard />} />
-      <Route path="/admin/secrets/:id" element={<SecretAdminDetailsPage />} />
-      <Route path="/admin/secrets" element={<p>Secret list</p>} />
+      <Route path="/secrets/create" element={<SecretAdminCreateWizard />} />
+      <Route path="/secrets/:id/edit" element={<SecretAdminCreateWizard />} />
+      <Route path="/secrets/:id" element={<SecretAdminDetailsPage />} />
+      <Route path="/secrets" element={<p>Secret list</p>} />
     </Routes>
     <CurrentLocation />
   </>
@@ -71,7 +71,7 @@ const AdminRoutes = ({ includeVersionBump = false }: { includeVersionBump?: bool
 describe('SecretAdminCreateWizard', () => {
   it('creates a Secret in the selected tenant system project', async () => {
     const { user } = renderWithProviders(<AdminRoutes />, {
-      routerEntries: ['/admin/secrets/create?owner=tenant-a'],
+      routerEntries: ['/secrets/create?owner=tenant-a'],
     });
 
     expect(screen.getByRole('textbox', { name: 'Tenant' })).toHaveValue('tenant-a');
@@ -92,13 +92,13 @@ describe('SecretAdminCreateWizard', () => {
     expect(screen.getByText('system')).toBeInTheDocument();
     expect(screen.queryByText('secret-token')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Current location')).toHaveTextContent(
-      '/admin/secrets/new-private-secret-1?owner=tenant-a',
+      '/secrets/new-private-secret-1?owner=tenant-a',
     );
   });
 
   it('requires an owner before showing the create form', () => {
     renderWithProviders(<SecretAdminCreateWizard />, {
-      routerEntries: ['/admin/secrets/create'],
+      routerEntries: ['/secrets/create'],
     });
 
     expect(screen.getByText('Select a tenant before creating a Secret.')).toBeInTheDocument();
@@ -107,7 +107,7 @@ describe('SecretAdminCreateWizard', () => {
 
   it('preserves the edit draft through a version conflict until an explicit refresh', async () => {
     const { user } = renderWithProviders(<AdminRoutes includeVersionBump />, {
-      routerEntries: ['/admin/secrets/secret-a/edit?owner=tenant-a'],
+      routerEntries: ['/secrets/secret-a/edit?owner=tenant-a'],
       apiFixtures: { privateSecrets: [makeSecret()] },
     });
 
@@ -145,7 +145,7 @@ describe('SecretAdminCreateWizard', () => {
 
     expect(await screen.findByText('Unsaved admin draft')).toBeInTheDocument();
     expect(screen.getByLabelText('Current location')).toHaveTextContent(
-      '/admin/secrets/secret-a?owner=tenant-a',
+      '/secrets/secret-a?owner=tenant-a',
     );
   });
 });

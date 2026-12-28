@@ -26,35 +26,44 @@ import { getSecretValues } from '@osac/ui-components/components/Secret/CreatePag
 import SecretDataDisplay from '@osac/ui-components/components/Secret/Details/SecretDataDisplay';
 import { useTranslation } from '@osac/ui-components/hooks/useTranslation';
 
-import { SECRET_OWNER_SEARCH_PARAM, SECRET_SYSTEM_PROJECT } from './SecretAdminScopeSelector';
+import {
+  SECRET_OWNER_SEARCH_PARAM,
+  getSecretProject,
+  getSecretScopeQuery,
+} from './SecretAdminScopeSelector';
 import { Timestamp } from '../../components/Primitives/Timestamp';
 import DeleteResourceModal from '../../components/Resource/DeleteResourceModal';
 import { ResourceDetailHeader } from '../../components/Resource/ResourceDetailHeader';
 import ResourceDetailsPage from '../../components/Resource/ResourceDetailsPage';
 import { SubtleContent } from '../../components/SubtleContent/SubtleContent';
 
-const SECRET_ADMIN_LIST_PATH = '/admin/secrets';
+const SECRET_ADMIN_LIST_PATH = '/secrets';
 
-const getListPath = (ownerId: string) =>
-  `${SECRET_ADMIN_LIST_PATH}?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`;
+const getListPath = (ownerId: string, project: string) =>
+  `${SECRET_ADMIN_LIST_PATH}?${getSecretScopeQuery(ownerId, project)}`;
 
-const secretMatchesOwner = (secret: PrivateSecret, ownerId: string) =>
-  secret.metadata?.tenant === ownerId && secret.metadata.project === SECRET_SYSTEM_PROJECT;
+const secretMatchesOwner = (secret: PrivateSecret, ownerId: string, project: string) =>
+  secret.metadata?.tenant === ownerId && secret.metadata.project === project;
 
 interface SecretAdminDetailsContentProps {
   secret: PrivateSecret;
   ownerId: string;
+  project: string;
 }
 
-const SecretAdminDetailsContent = ({ secret, ownerId }: SecretAdminDetailsContentProps) => {
+const SecretAdminDetailsContent = ({
+  secret,
+  ownerId,
+  project,
+}: SecretAdminDetailsContentProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const deleteSecret = useDeleteResource(PrivateSecrets);
   const secretName = secret.metadata?.name || secret.id;
   const dataEntries = getSecretValues(secret).dataEntries;
-  const listPath = getListPath(ownerId);
-  const editPath = `${SECRET_ADMIN_LIST_PATH}/${secret.id}/edit?${SECRET_OWNER_SEARCH_PARAM}=${encodeURIComponent(ownerId)}`;
+  const listPath = getListPath(ownerId, project);
+  const editPath = `${SECRET_ADMIN_LIST_PATH}/${secret.id}/edit?${getSecretScopeQuery(ownerId, project)}`;
 
   return (
     <>
@@ -169,7 +178,8 @@ export const SecretAdminDetailsPage = () => {
   const { id = '' } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
   const ownerId = searchParams.get(SECRET_OWNER_SEARCH_PARAM) ?? '';
-  const listPath = getListPath(ownerId);
+  const project = getSecretProject(ownerId, searchParams);
+  const listPath = getListPath(ownerId, project);
   const { data, isLoading, error, refetch } = useGetResource(
     PrivateSecrets,
     { id },
@@ -189,7 +199,7 @@ export const SecretAdminDetailsPage = () => {
     );
   }
 
-  const found = Boolean(secret && secretMatchesOwner(secret, ownerId));
+  const found = Boolean(secret && secretMatchesOwner(secret, ownerId, project));
 
   return (
     <ResourceDetailsPage
@@ -201,7 +211,9 @@ export const SecretAdminDetailsPage = () => {
       resourceLabel={t('secret')}
       refetch={() => void refetch()}
     >
-      {found && secret && <SecretAdminDetailsContent secret={secret} ownerId={ownerId} />}
+      {found && secret && (
+        <SecretAdminDetailsContent secret={secret} ownerId={ownerId} project={project} />
+      )}
     </ResourceDetailsPage>
   );
 };

@@ -42,7 +42,7 @@ const renderPage = (
   } = {},
 ) =>
   renderWithProviders(<SecretAdminListPage />, {
-    routerEntries: options.routerEntries ?? ['/admin/secrets'],
+    routerEntries: options.routerEntries ?? ['/secrets'],
     apiFixtures: { ...defaultFixtures, ...options.apiFixtures },
     transportOverrides: options.transportOverrides,
   });
@@ -52,7 +52,7 @@ describe('SecretAdminListPage', () => {
     let listFilter: string | undefined;
     const secret = makeSecret('secret-a', 'alpha-secret', 'tenant-a');
     renderPage({
-      routerEntries: ['/admin/secrets?owner=tenant-a'],
+      routerEntries: ['/secrets?owner=tenant-a'],
       transportOverrides: {
         onPrivateSecretList: (req) => {
           listFilter = req.filter;
@@ -67,7 +67,7 @@ describe('SecretAdminListPage', () => {
 
     expect(await screen.findByRole('link', { name: 'alpha-secret' })).toHaveAttribute(
       'href',
-      '/admin/secrets/secret-a?owner=tenant-a',
+      '/secrets/secret-a?owner=tenant-a',
     );
     await waitFor(() => {
       expect(listFilter).toBe(
@@ -76,7 +76,7 @@ describe('SecretAdminListPage', () => {
     });
     expect(screen.getByRole('link', { name: 'Create secret' })).toHaveAttribute(
       'href',
-      '/admin/secrets/create?owner=tenant-a',
+      '/secrets/create?owner=tenant-a',
     );
     expect(screen.getAllByText('system').length).toBeGreaterThan(0);
     expect(screen.queryByText('sensitive-value')).not.toBeInTheDocument();
@@ -104,7 +104,7 @@ describe('SecretAdminListPage', () => {
     });
     expect(screen.getByRole('link', { name: 'Create secret' })).toHaveAttribute(
       'href',
-      '/admin/secrets/create?owner=tenant-b',
+      '/secrets/create?owner=tenant-b',
     );
 
     await user.type(screen.getByRole('textbox', { name: 'Search secrets' }), 'prod');
@@ -143,7 +143,7 @@ describe('SecretAdminListPage', () => {
       });
     });
     const { user } = renderPage({
-      routerEntries: ['/admin/secrets?owner=tenant-a'],
+      routerEntries: ['/secrets?owner=tenant-a'],
       transportOverrides: { onPrivateSecretList },
     });
 

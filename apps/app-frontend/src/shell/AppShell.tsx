@@ -90,14 +90,6 @@ export const AppShell = ({ logout }: { logout: () => Promise<void> }) => {
           }
         />
         <Route
-          path="/admin/secrets/*"
-          element={
-            <ShellRoute>
-              <SecretAdminRoutes />
-            </ShellRoute>
-          }
-        />
-        <Route
           path="/admin/tenants/*"
           element={
             <ShellRoute>
@@ -232,9 +224,7 @@ export const AppShell = ({ logout }: { logout: () => Promise<void> }) => {
         <Route
           path="/secrets/*"
           element={
-            <ShellRoute>
-              <SecretRoutes />
-            </ShellRoute>
+            <ShellRoute>{role === 'admin' ? <SecretAdminRoutes /> : <SecretRoutes />}</ShellRoute>
           }
         />
         <Route path="*" element={<Navigate to={defaultRoute} replace />} />

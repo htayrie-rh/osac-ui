@@ -53,8 +53,8 @@ describe('AppShell', () => {
     });
   });
 
-  it('renders the provider admin Secret console on its separate route', async () => {
-    renderAppShell('/admin/secrets', 'admin');
+  it('renders the provider admin Secret console on the existing Secrets route', async () => {
+    renderAppShell('/secrets', 'admin');
 
     expect(await screen.findByText('Select a tenant', { selector: 'p' })).toBeInTheDocument();
     expect(
