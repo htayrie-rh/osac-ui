@@ -151,7 +151,7 @@ const SecretAdminForm = ({ ownerId, secret, refreshSecret }: SecretAdminFormProp
         );
       }
     } catch (error) {
-      if (error instanceof ConnectError && error.code === Code.FailedPrecondition && secret) {
+      if (error instanceof ConnectError && error.code === Code.Aborted && secret) {
         setRequiresRefresh(true);
       }
     }

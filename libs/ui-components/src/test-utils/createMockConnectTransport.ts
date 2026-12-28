@@ -522,10 +522,7 @@ export const createMockConnectTransport = (
           }
           const current = privateSecrets[index];
           if (req.lock && current.metadata?.version !== req.object.metadata?.version) {
-            throw new ConnectError(
-              'Secret has been modified since it was read',
-              Code.FailedPrecondition,
-            );
+            throw new ConnectError('Secret has been modified since it was read', Code.Aborted);
           }
           const metadata = create(PrivateMetadataSchema, current.metadata ?? {});
           if (req.updateMask?.paths?.includes('metadata.description')) {

@@ -98,7 +98,7 @@ describe('useUpdatePrivateSecret', () => {
       {
         onPrivateSecretUpdate: () => {
           updateCalls += 1;
-          throw new ConnectError('Secret has changed since it was read', Code.FailedPrecondition);
+          throw new ConnectError('Secret has changed since it was read', Code.Aborted);
         },
       },
     );
@@ -149,7 +149,7 @@ describe('useUpdatePrivateSecret', () => {
           updateMask: { paths: ['metadata.description'] },
           lock: true,
         }),
-      ).rejects.toMatchObject({ code: Code.FailedPrecondition });
+      ).rejects.toMatchObject({ code: Code.Aborted });
     });
   });
 });
